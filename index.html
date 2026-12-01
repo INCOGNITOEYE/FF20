@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Free Fire 2020 - Classic Edition</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Rajdhani:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #090b10;
+      --surface: #131722;
+      --accent-orange: #ff5722;
+      --accent-amber: #ff9800;
+      --accent-green: #10b981;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border-subtle: rgba(255, 255, 255, 0.09);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      height: 100dvh;
+      width: 100%;
+      overflow: hidden;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-dark);
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(255, 87, 34, 0.16) 0%, transparent 52%),
+        radial-gradient(circle at 85% 85%, rgba(14, 165, 233, 0.08) 0%, transparent 45%);
+      color: var(--text-main);
+      display: flex;
+      justify-content: center;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 440px;
+      height: 100dvh;
+      padding: calc(env(safe-area-inset-top, 10px) + 12px) 16px calc(env(safe-area-inset-bottom, 10px) + 12px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Compact Header below Notch */
+    .top-header {
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .top-header .eyebrow {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--accent-amber);
+      line-height: 1;
+    }
+
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .top-header h1 {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 30px;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      background: linear-gradient(180deg, #ffffff 25%, #cbd5e1 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .year-pill {
+      padding: 2px 10px;
+      background: linear-gradient(90deg, var(--accent-orange), var(--accent-amber));
+      color: #090b10;
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: 2px;
+      border-radius: 999px;
+      box-shadow: 0 3px 10px rgba(255, 87, 34, 0.35);
+    }
+
+    /* Compact Stack Section */
+    .stack-section {
+      position: relative;
+      width: 100%;
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .stack-viewport {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      max-height: 185px;
+      min-height: 145px;
+      perspective: 1100px;
+      touch-action: pan-y;
+      cursor: grab;
+    }
+
+    .stack-viewport:active {
+      cursor: grabbing;
+    }
+
+    .stack-card {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 90%;
+      height: 100%;
+      border-radius: 18px;
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease, filter 0.4s ease;
+      user-select: none;
+    }
+
+    .stack-card.pos-0 {
+      transform: translate3d(0, 0, 0) scale(1);
+      z-index: 30;
+      opacity: 1;
+      filter: brightness(1);
+    }
+
+    .stack-card.pos-1 {
+      transform: translate3d(11%, 4px, -50px) scale(0.94);
+      z-index: 20;
+      opacity: 0.85;
+      filter: brightness(0.7);
+    }
+
+    .stack-card.pos-2 {
+      transform: translate3d(20%, 8px, -100px) scale(0.88);
+      z-index: 10;
+      opacity: 0.55;
+      filter: brightness(0.5);
+    }
+
+    .card-banner {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .card-gradient-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(9, 11, 16, 0.15) 0%,
+        rgba(9, 11, 16, 0.45) 45%,
+        rgba(9, 11, 16, 0.94) 100%
+      );
+    }
+
+    .card-top-bar {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+    }
+
+    .arch-badge {
+      background: rgba(15, 23, 42, 0.8);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #fff;
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      font-size: 11px;
+      letter-spacing: 0.8px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .share-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.92);
+      color: #0f172a;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .card-bottom-info {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      right: 12px;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .app-icon-box {
+      width: 54px;
+      height: 54px;
+      border-radius: 13px;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 2px solid #000000;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.75);
+      background: #000;
+    }
+
+    .app-icon-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .app-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .app-main-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.1;
+    }
+
+    .app-sub-variant {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--accent-amber);
+    }
+
+    /* Pill Selector + Slide Hint */
+    .slider-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 8px;
+      flex-shrink: 0;
+    }
+
+    .variant-pills {
+      display: flex;
+      gap: 6px;
+    }
+
+    .variant-pill {
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .variant-pill.active {
+      background: rgba(255, 87, 34, 0.18);
+      border-color: var(--accent-orange);
+      color: #fff;
+    }
+
+    .swipe-hint {
+      font-size: 11px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* Compact 4-Column Aptoide Stats Strip */
+    .stats-strip {
+      display: grid;
+      grid-template-columns: 0.85fr 1fr 1fr 1fr;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 9px 6px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      position: relative;
+    }
+
+    .stat-item:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      top: 15%;
+      height: 70%;
+      width: 1px;
+      background: var(--border-subtle);
+    }
+
+    .trusted-shield {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--accent-green);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .trusted-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent-green);
+    }
+
+    .stat-top {
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+
+    .stat-val {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.15;
+    }
+
+    .stat-sub {
+      font-size: 9.5px;
+      color: var(--text-muted);
+    }
+
+    .stars {
+      font-size: 10px;
+      color: var(--accent-amber);
+      letter-spacing: 0.5px;
+    }
+
+    /* Compact Info Card */
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 11px 14px;
+      flex-shrink: 0;
+    }
+
+    .info-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+
+    .info-card-title {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .version-tag {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--accent-orange);
+      background: rgba(255, 87, 34, 0.14);
+      padding: 2px 8px;
+      border-radius: 5px;
+    }
+
+    .info-card-desc {
+      font-size: 12px;
+      line-height: 1.42;
+      color: #cbd5e1;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* Primary Download CTA */
+    .download-cta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 13px 20px;
+      border-radius: 14px;
+      background: linear-gradient(90deg, #ff5722 0%, #ff7849 100%);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      text-decoration: none;
+      box-shadow: 0 8px 20px rgba(255, 87, 34, 0.38);
+      transition: transform 0.15s ease;
+      flex-shrink: 0;
+    }
+
+    .download-cta:active {
+      transform: scale(0.98);
+    }
+
+    /* Compact Create Account Footer Bar */
+    .account-box {
+      background: linear-gradient(145deg, rgba(28, 34, 48, 0.9), rgba(20, 24, 34, 0.95));
+      border: 1px solid rgba(255, 152, 0, 0.25);
+      border-radius: 14px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .account-text h3 {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .account-text p {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .account-link-btn {
+      flex-shrink: 0;
+      padding: 8px 13px;
+      border-radius: 10px;
+      background: rgba(255, 152, 0, 0.14);
+      border: 1px solid var(--accent-amber);
+      color: var(--accent-amber);
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .account-link-btn:hover {
+      background: var(--accent-amber);
+      color: #090b10;
+    }
+  </style>
+</head>
+<body>
+
+  <main class="app-container">
+    <!-- Top Heading Safely Below Notch -->
+    <header class="top-header">
+      <div class="eyebrow">Garena Classic Vault</div>
+      <div class="header-row">
+        <h1>FREE FIRE</h1>
+        <span class="year-pill">2020</span>
+      </div>
+    </header>
+
+    <!-- Stacked Cards (Slide to switch between 32 Bit, 64 Bit & PC) -->
+    <section class="stack-section">
+      <div class="stack-viewport" id="stackViewport">
+
+        <!-- Card 0: Free Fire 32 Bit -->
+        <article class="stack-card pos-0" data-index="0">
+          <img src="./ff_banner.png" alt="Free Fire 2020 Banner" class="card-banner" />
+          <div class="card-gradient-overlay"></div>
+          <div class="card-top-bar">
+            <span class="arch-badge">32-BIT APK</span>
+            <button class="share-btn" onclick="shareBuild()" title="Share">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+            </button>
+          </div>
+          <div class="card-bottom-info">
+            <div class="app-icon-box">
+              <img src="./ff_logo.png" alt="Free Fire 2020 Logo" />
+            </div>
+            <div class="app-title-group">
+              <div class="app-main-title">Free Fire 2020</div>
+              <div class="app-sub-variant">32 Bit • Lite &amp; Smooth</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 1: FF 64 Bit -->
+        <article class="stack-card pos-1" data-index="1">
+          <img src="./ff_banner.png" alt="Free Fire 2020 64 Bit" class="card-banner" />
+          <div class="card-gradient-overlay"></div>
+          <div class="card-top-bar">
+            <span class="arch-badge">64-BIT HD APK</span>
+            <button class="share-btn" onclick="shareBuild()" title="Share">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+            </button>
+          </div>
+          <div class="card-bottom-info">
+            <div class="app-icon-box">
+              <img src="./ff_logo.png" alt="Free Fire 2020 Logo" />
+            </div>
+            <div class="app-title-group">
+              <div class="app-main-title">Free Fire 2020</div>
+              <div class="app-sub-variant">64 Bit • High FPS Edition</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 2: FF PC -->
+        <article class="stack-card pos-2" data-index="2">
+          <img src="./ff_banner.png" alt="Free Fire 2020 PC" class="card-banner" />
+          <div class="card-gradient-overlay"></div>
+          <div class="card-top-bar">
+            <span class="arch-badge">PC WINDOWS</span>
+            <button class="share-btn" onclick="shareBuild()" title="Share">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+            </button>
+          </div>
+          <div class="card-bottom-info">
+            <div class="app-icon-box">
+              <img src="./ff_logo.png" alt="Free Fire 2020 Logo" />
+            </div>
+            <div class="app-title-group">
+              <div class="app-main-title">Free Fire 2020</div>
+              <div class="app-sub-variant">PC • Emulator Optimized</div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- Quick Pill Selector + Slide Hint -->
+      <div class="slider-controls">
+        <div class="variant-pills">
+          <button class="variant-pill active" onclick="selectCard(0)">32 Bit</button>
+          <button class="variant-pill" onclick="selectCard(1)">64 Bit</button>
+          <button class="variant-pill" onclick="selectCard(2)">PC</button>
+        </div>
+        <div class="swipe-hint">
+          <span>Slide stack</span>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Aptoide-Style Trust & Metrics Bar -->
+    <section class="stats-strip">
+      <div class="stat-item">
+        <div class="trusted-shield">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3zm-1.06 13.54L7.4 12l1.41-1.41 2.12 2.12 4.24-4.24 1.41 1.41-5.64 5.66z"/></svg>
+        </div>
+        <span class="trusted-label">Trusted</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-top">Downloads</span>
+        <span class="stat-val" id="statDownloads">500M+</span>
+        <span class="stat-sub">Millions</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-top">Rating</span>
+        <span class="stat-val" id="statRating">4.85</span>
+        <span class="stars">★★★★★</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-top">Size</span>
+        <span class="stat-val" id="statSize">540MB</span>
+        <span class="stat-sub">Megabytes</span>
+      </div>
+    </section>
+
+    <!-- Dynamic Description Box -->
+    <section class="info-card">
+      <div class="info-card-header">
+        <h2 class="info-card-title" id="infoTitle">Free Fire 2020 — 32 Bit Classic</h2>
+        <span class="version-tag" id="infoVersion">OB22 • 32-BIT</span>
+      </div>
+      <p class="info-card-desc" id="infoDesc">
+        Original 2020 Bermuda lobby &amp; classic gun mechanics optimized for 2GB–4GB RAM Android devices. Ultra-low lag and zero frame drops on 32-bit processors.
+      </p>
+    </section>
+
+    <!-- Primary Download CTA -->
+    <a href="https://demo-link.example.com/free-fire-2020-32bit.apk" id="downloadBtn" class="download-cta">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      <span id="downloadBtnText">DOWNLOAD 32 BIT</span>
+    </a>
+
+    <!-- Create Your Account Option -->
+    <section class="account-box">
+      <div class="account-text">
+        <h3>Create your Account</h3>
+        <p>Register your 2020 Classic ID before launching.</p>
+      </div>
+      <a href="https://demo-link.example.com/create-account" id="createAccountBtn" class="account-link-btn">
+        Sign Up →
+      </a>
+    </section>
+  </main>
+
+  <script>
+    // =========================================================================
+    // [DEMO LINKS] EKHANE TOMAR REAL DOWNLOAD & ACCOUNT LINK GULO BOSHAO:
+    // =========================================================================
+    const DEMO_LINKS = {
+      ff32Bit: "https://vplink.in/UWWtAq",
+      ff64Bit: "https://vplink.in/WuVw",
+      ffPc:    "https://vplink.in/l46Nuj",
+      createAccount: "https://register157.nostalgicff.in"
+    };
+
+    const BUILDS = [
+      {
+        title: "Free Fire 2020 — 32 Bit Classic",
+        version: "OB22 • 32-BIT",
+        downloads: "500M+",
+        rating: "4.85",
+        size: "540MB",
+        btnText: "DOWNLOAD 32 BIT",
+        desc: "Original 2020 Bermuda lobby & classic gun mechanics optimized for 2GB–4GB RAM Android devices. Ultra-low lag and zero frame drops on 32-bit processors.",
+        url: DEMO_LINKS.ff32Bit
+      },
+      {
+        title: "Free Fire 2020 — 64 Bit HD",
+        version: "OB22 • 64-BIT",
+        downloads: "320M+",
+        rating: "4.92",
+        size: "685MB",
+        btnText: "DOWNLOAD 64 BIT",
+        desc: "Enhanced 64-bit build for modern Android devices. Supports Ultra HD textures, high frame rate mode, and classic 2020 sound effects.",
+        url: DEMO_LINKS.ff64Bit
+      },
+      {
+        title: "Free Fire 2020 — PC Edition",
+        version: "OB22 • PC X86",
+        downloads: "140M+",
+        rating: "4.89",
+        size: "790MB",
+        btnText: "DOWNLOAD FOR PC",
+        desc: "Pre-configured x86 package built specifically for Windows PC emulators (BlueStacks, MSI, LDPlayer) with smooth 90 FPS and native keymapping.",
+        url: DEMO_LINKS.ffPc
+      }
+    ];
+
+    let activeIndex = 0;
+    const cards = Array.from(document.querySelectorAll('.stack-card'));
+    const pills = Array.from(document.querySelectorAll('.variant-pill'));
+
+    document.getElementById('createAccountBtn').href = DEMO_LINKS.createAccount;
+
+    function updateUI(index) {
+      activeIndex = (index + BUILDS.length) % BUILDS.length;
+
+      cards.forEach((card, i) => {
+        card.classList.remove('pos-0', 'pos-1', 'pos-2');
+        const relPos = (i - activeIndex + BUILDS.length) % BUILDS.length;
+        card.classList.add(`pos-${relPos}`);
+      });
+
+      pills.forEach((pill, i) => {
+        pill.classList.toggle('active', i === activeIndex);
+      });
+
+      const build = BUILDS[activeIndex];
+      document.getElementById('infoTitle').textContent = build.title;
+      document.getElementById('infoVersion').textContent = build.version;
+      document.getElementById('statDownloads').textContent = build.downloads;
+      document.getElementById('statRating').textContent = build.rating;
+      document.getElementById('statSize').textContent = build.size;
+      document.getElementById('infoDesc').textContent = build.desc;
+      document.getElementById('downloadBtnText').textContent = build.btnText;
+      document.getElementById('downloadBtn').href = build.url;
+    }
+
+    function selectCard(idx) {
+      updateUI(idx);
+    }
+
+    cards.forEach((card, idx) => {
+      card.addEventListener('click', (e) => {
+        if (e.target.closest('.share-btn')) return;
+        if (idx !== activeIndex) {
+          updateUI(idx);
+        }
+      });
+    });
+
+    const viewport = document.getElementById('stackViewport');
+    let startX = 0;
+    let isDragging = false;
+
+    viewport.addEventListener('pointerdown', (e) => {
+      startX = e.clientX;
+      isDragging = true;
+    });
+
+    viewport.addEventListener('pointerup', (e) => {
+      if (!isDragging) return;
+      isDragging = false;
+      const diffX = e.clientX - startX;
+      if (Math.abs(diffX) > 30) {
+        if (diffX < 0) {
+          updateUI(activeIndex + 1);
+        } else {
+          updateUI(activeIndex - 1);
+        }
+      }
+    });
+
+    function shareBuild() {
+      const build = BUILDS[activeIndex];
+      if (navigator.share) {
+        navigator.share({
+          title: build.title,
+          text: build.desc,
+          url: window.location.href
+        }).catch(() => {});
+      } else {
+        alert("Link copied: " + build.url);
+      }
+    }
+
+    updateUI(0);
+  </script>
+</body>
+</html>
