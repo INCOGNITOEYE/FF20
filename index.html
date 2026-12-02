@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Free Fire 2020 - Classic Edition + AI Assistant</title>
+  <title>Free Fire 2020 - Voice AI Edition</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Rajdhani:wght@600;700;800&display=swap" rel="stylesheet">
@@ -102,8 +102,8 @@
       box-shadow: 0 3px 10px rgba(255, 87, 34, 0.35);
     }
 
-    /* AI Trigger Pill Button on Top Right */
-    .ai-open-pill {
+    /* Floating Voice AI Trigger on Top Right */
+    .voice-trigger-pill {
       position: absolute;
       right: 0;
       top: 50%;
@@ -112,7 +112,7 @@
       align-items: center;
       gap: 5px;
       background: linear-gradient(135deg, rgba(6, 182, 212, 0.22), rgba(255, 87, 34, 0.22));
-      border: 1px solid rgba(6, 182, 212, 0.55);
+      border: 1px solid rgba(6, 182, 212, 0.6);
       color: #fff;
       font-family: 'Rajdhani', sans-serif;
       font-weight: 700;
@@ -120,7 +120,7 @@
       padding: 4px 9px;
       border-radius: 999px;
       cursor: pointer;
-      box-shadow: 0 0 12px rgba(6, 182, 212, 0.28);
+      box-shadow: 0 0 12px rgba(6, 182, 212, 0.3);
     }
 
     .ai-dot {
@@ -297,216 +297,456 @@
     }
 
     /* =====================================================================
-       AI GAMING ASSISTANT MODAL OVERLAY
+       STEP 1: CINEMATIC "TAP TO BEGIN" SPLASH SCREEN (UNLOCKS AUDIO ENGINE)
        ===================================================================== */
-    .ai-overlay {
+    .start-splash {
       position: fixed;
       inset: 0;
-      z-index: 100;
-      background: rgba(5, 7, 11, 0.78);
-      backdrop-filter: blur(8px);
+      z-index: 200;
+      background: radial-gradient(circle at 50% 35%, #192236 0%, #07090e 80%);
       display: flex;
-      align-items: flex-end;
+      flex-direction: column;
+      align-items: center;
       justify-content: center;
-      padding: 12px;
-      opacity: 1;
-      transition: opacity 0.3s ease;
+      text-align: center;
+      padding: 24px;
+      transition: opacity 0.6s ease, transform 0.6s ease;
     }
 
-    .ai-overlay.hidden {
+    .start-splash.fade-out {
+      opacity: 0;
+      transform: scale(1.06);
+      pointer-events: none;
+    }
+
+    .splash-logo-ring {
+      position: relative;
+      width: 112px;
+      height: 112px;
+      border-radius: 28px;
+      padding: 4px;
+      background: linear-gradient(135deg, #ff5722, #06b6d4, #ff9800);
+      box-shadow: 0 0 38px rgba(255, 87, 34, 0.45);
+      animation: floatLogo 3s ease-in-out infinite;
+      margin-bottom: 22px;
+    }
+
+    @keyframes floatLogo {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .splash-logo-ring img {
+      width: 100%;
+      height: 100%;
+      border-radius: 24px;
+      object-fit: cover;
+      border: 2px solid #000;
+    }
+
+    .splash-badge {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 4px;
+      color: #22d3ee;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .splash-title {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 42px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      line-height: 1;
+      background: linear-gradient(180deg, #ffffff 30%, #cbd5e1 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 8px;
+    }
+
+    .splash-sub {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      max-width: 290px;
+      line-height: 1.5;
+      margin-bottom: 32px;
+    }
+
+    .begin-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 16px 36px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(90deg, #ff5722 0%, #ff9800 100%);
+      color: #090b10;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 0 28px rgba(255, 87, 34, 0.55);
+      animation: pulseBtn 2s infinite;
+    }
+
+    @keyframes pulseBtn {
+      0%, 100% { box-shadow: 0 0 22px rgba(255, 87, 34, 0.5); transform: scale(1); }
+      50% { box-shadow: 0 0 38px rgba(255, 152, 0, 0.85); transform: scale(1.03); }
+    }
+
+    /* =====================================================================
+       STEP 2: PURE VOICE-TO-VOICE AI ORB MODAL (NO TYPING / NO CHAT)
+       ===================================================================== */
+    .voice-ai-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 150;
+      background: rgba(6, 8, 14, 0.88);
+      backdrop-filter: blur(12px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: calc(env(safe-area-inset-top, 16px) + 16px) 22px calc(env(safe-area-inset-bottom, 20px) + 24px);
+      opacity: 1;
+      transition: opacity 0.35s ease;
+    }
+
+    .voice-ai-overlay.hidden {
       opacity: 0;
       pointer-events: none;
     }
 
-    .ai-drawer {
+    .voice-top-bar {
       width: 100%;
-      max-width: 420px;
-      background: linear-gradient(180deg, #161c2a 0%, #0e121b 100%);
-      border: 1px solid rgba(6, 182, 212, 0.4);
-      border-radius: 22px;
-      box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.85), 0 0 25px rgba(6, 182, 212, 0.18);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      max-height: 80dvh;
-      transform: translateY(0);
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .ai-overlay.hidden .ai-drawer {
-      transform: translateY(30px);
-    }
-
-    .ai-header {
+      max-width: 400px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 12px 16px;
-      background: rgba(255, 255, 255, 0.03);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
 
-    .ai-profile { display: flex; align-items: center; gap: 10px; }
-
-    .ai-avatar {
-      width: 36px; height: 36px; border-radius: 11px;
-      background: linear-gradient(135deg, #06b6d4, #ff5722);
-      display: flex; align-items: center; justify-content: center;
-      font-family: 'Rajdhani', sans-serif; font-weight: 800; font-size: 16px; color: #fff;
-      box-shadow: 0 4px 12px rgba(6, 182, 212, 0.35);
-    }
-
-    .ai-name-wrap h4 {
-      font-family: 'Rajdhani', sans-serif; font-size: 16px; font-weight: 800; color: #fff; letter-spacing: 0.4px;
-    }
-
-    .ai-status { font-size: 11px; color: #22d3ee; display: flex; align-items: center; gap: 5px; }
-
-    .ai-header-actions { display: flex; align-items: center; gap: 8px; }
-
-    .ai-voice-btn, .ai-close-btn {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      color: #cbd5e1;
-      border-radius: 9px;
-      padding: 5px 9px;
-      font-size: 11px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .ai-voice-btn.active {
-      background: rgba(6, 182, 212, 0.22);
-      border-color: #22d3ee;
+    .voice-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 1px;
       color: #22d3ee;
     }
 
-    .ai-messages {
-      padding: 14px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      min-height: 185px;
-      max-height: 280px;
-    }
-
-    .msg {
-      max-width: 86%;
-      padding: 10px 13px;
-      border-radius: 14px;
-      font-size: 13px;
-      line-height: 1.45;
-      animation: msgFade 0.25s ease;
-    }
-
-    @keyframes msgFade {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .msg.bot {
-      align-self: flex-start;
-      background: #1e2638;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      color: #f1f5f9;
-      border-bottom-left-radius: 4px;
-    }
-
-    .msg.user {
-      align-self: flex-end;
-      background: linear-gradient(135deg, #ff5722, #ff7849);
-      color: #fff;
-      font-weight: 500;
-      border-bottom-right-radius: 4px;
-    }
-
-    .msg-download-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      margin-top: 8px;
-      padding: 8px 13px;
-      background: linear-gradient(90deg, #10b981, #059669);
-      color: #fff;
-      font-weight: 700;
+    .voice-skip-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #cbd5e1;
       font-size: 12px;
-      border-radius: 9px;
-      text-decoration: none;
-      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35);
-    }
-
-    .ai-quick-chips {
-      display: flex;
-      gap: 6px;
-      padding: 0 14px 10px;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-    .ai-quick-chips::-webkit-scrollbar { display: none; }
-
-    .chip-btn {
-      flex-shrink: 0;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      color: #e2e8f0;
-      font-size: 11.5px;
-      padding: 5px 10px;
+      font-weight: 600;
+      padding: 6px 12px;
       border-radius: 999px;
       cursor: pointer;
     }
 
-    .ai-input-bar {
+    /* Animated AI Voice Orb & Equalizer */
+    .voice-center-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      width: 100%;
+      max-width: 380px;
+      text-align: center;
+    }
+
+    .ai-orb-wrapper {
+      position: relative;
+      width: 150px;
+      height: 150px;
       display: flex;
       align-items: center;
-      gap: 8px;
-      padding: 10px 12px;
-      background: #0b0e16;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    .ai-input {
-      flex: 1;
-      background: #161c2a;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 12px;
-      padding: 10px 12px;
-      color: #fff;
-      font-size: 13px;
-      outline: none;
-    }
-
-    .ai-input::placeholder { color: #64748b; }
-
-    .ai-send-btn {
-      background: linear-gradient(135deg, #ff5722, #ff9800);
-      border: none;
-      color: #090b10;
-      font-weight: 800;
-      font-size: 13px;
-      padding: 10px 14px;
-      border-radius: 12px;
+      justify-content: center;
       cursor: pointer;
+    }
+
+    .orb-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 2px solid rgba(6, 182, 212, 0.4);
+      transition: all 0.3s ease;
+    }
+
+    .orb-ring-2 {
+      position: absolute;
+      inset: -14px;
+      border-radius: 50%;
+      border: 1.5px dashed rgba(255, 87, 34, 0.45);
+      animation: spinSlow 12s linear infinite;
+    }
+
+    @keyframes spinSlow {
+      to { transform: rotate(360deg); }
+    }
+
+    .ai-core-orb {
+      width: 108px;
+      height: 108px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #22d3ee 0%, #0284c7 45%, #ff5722 100%);
+      box-shadow: 0 0 35px rgba(6, 182, 212, 0.5), inset 0 0 18px rgba(255, 255, 255, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    /* State: AI Speaking */
+    .ai-orb-wrapper.speaking .ai-core-orb {
+      animation: orbSpeak 0.65s ease-in-out infinite alternate;
+      box-shadow: 0 0 50px rgba(6, 182, 212, 0.85), 0 0 25px rgba(255, 87, 34, 0.6);
+    }
+
+    @keyframes orbSpeak {
+      from { transform: scale(0.96); }
+      to { transform: scale(1.1); }
+    }
+
+    /* State: AI Listening to User Mic */
+    .ai-orb-wrapper.listening .ai-core-orb {
+      background: radial-gradient(circle at 35% 30%, #ff9800 0%, #ff5722 65%, #b91c1c 100%);
+      box-shadow: 0 0 50px rgba(255, 87, 34, 0.9);
+      animation: orbListen 0.9s ease-in-out infinite alternate;
+    }
+
+    .ai-orb-wrapper.listening .orb-ring {
+      border-color: rgba(255, 87, 34, 0.85);
+      transform: scale(1.18);
+    }
+
+    @keyframes orbListen {
+      from { transform: scale(1); }
+      to { transform: scale(1.08); }
+    }
+
+    /* Wave bars inside orb */
+    .wave-bars {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      height: 32px;
+    }
+
+    .wave-bar {
+      width: 4px;
+      height: 10px;
+      background: #fff;
+      border-radius: 4px;
+      transition: height 0.15s ease;
+    }
+
+    .ai-orb-wrapper.speaking .wave-bar,
+    .ai-orb-wrapper.listening .wave-bar {
+      animation: eqBounce 0.45s ease-in-out infinite alternate;
+    }
+    .wave-bar:nth-child(2) { animation-delay: 0.1s; }
+    .wave-bar:nth-child(3) { animation-delay: 0.2s; }
+    .wave-bar:nth-child(4) { animation-delay: 0.15s; }
+    .wave-bar:nth-child(5) { animation-delay: 0.05s; }
+
+    @keyframes eqBounce {
+      from { height: 8px; }
+      to { height: 30px; }
+    }
+
+    .voice-state-pill {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #22d3ee;
+      background: rgba(6, 182, 212, 0.12);
+      border: 1px solid rgba(6, 182, 212, 0.35);
+      padding: 4px 14px;
+      border-radius: 999px;
+    }
+
+    .voice-state-pill.listening-pill {
+      color: #ff9800;
+      background: rgba(255, 87, 34, 0.15);
+      border-color: rgba(255, 87, 34, 0.5);
+    }
+
+    /* Live Spoken Subtitle Display */
+    .ai-subtitle-box {
+      background: rgba(19, 23, 34, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 18px;
+      padding: 16px 18px;
+      width: 100%;
+      min-height: 92px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .ai-spoken-text {
+      font-size: 15px;
+      font-weight: 600;
+      color: #f8fafc;
+      line-height: 1.45;
+    }
+
+    .user-heard-text {
+      font-size: 12.5px;
+      color: #94a3b8;
+      font-style: italic;
+    }
+
+    /* Direct Result Download Button inside Voice Overlay */
+    .voice-result-cta {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 14px 20px;
+      border-radius: 14px;
+      background: linear-gradient(90deg, #10b981, #059669);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 800;
+      text-decoration: none;
+      box-shadow: 0 8px 22px rgba(16, 185, 129, 0.4);
+      margin-top: 4px;
+    }
+
+    .voice-result-cta.visible {
+      display: flex;
+    }
+
+    /* Bottom Mic Action Controls */
+    .voice-bottom-controls {
+      width: 100%;
+      max-width: 380px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .mic-tap-btn {
+      width: 100%;
+      padding: 14px 20px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 87, 34, 0.55);
+      background: linear-gradient(135deg, rgba(255, 87, 34, 0.22), rgba(255, 152, 0, 0.18));
+      color: #fff;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .mic-hint {
+      font-size: 11.5px;
+      color: var(--text-muted);
     }
   </style>
 </head>
 <body>
 
+  <!-- =======================================================================
+       STEP 1: START TO BEGIN ANIMATION SCREEN
+       ======================================================================= -->
+  <section class="start-splash" id="startSplash">
+    <div class="splash-logo-ring">
+      <img src="./ff_logo.png" alt="Free Fire 2020 Logo" />
+    </div>
+    <div class="splash-badge">Garena Classic Vault</div>
+    <h2 class="splash-title">FREE FIRE 2020</h2>
+    <p class="splash-sub">AI Voice Assistant tomar phone model check kore 32-Bit ba 64-Bit version select kore debe.</p>
+    <button class="begin-btn" onclick="startExperience()">
+      <span>▶ START TO BEGIN</span>
+    </button>
+  </section>
+
+  <!-- =======================================================================
+       STEP 2: PURE VOICE-TO-VOICE AI ASSISTANT OVERLAY
+       ======================================================================= -->
+  <section class="voice-ai-overlay hidden" id="voiceOverlay">
+    <div class="voice-top-bar">
+      <div class="voice-brand">
+        <span class="ai-dot"></span>
+        <span>BOOYAH VOICE AI</span>
+      </div>
+      <button class="voice-skip-btn" onclick="closeVoiceAI()">Manual Select ✕</button>
+    </div>
+
+    <div class="voice-center-stage">
+      <div class="ai-orb-wrapper" id="aiOrb" onclick="startListening()">
+        <div class="orb-ring-2"></div>
+        <div class="orb-ring"></div>
+        <div class="ai-core-orb">
+          <div class="wave-bars">
+            <span class="wave-bar"></span>
+            <span class="wave-bar"></span>
+            <span class="wave-bar"></span>
+            <span class="wave-bar"></span>
+            <span class="wave-bar"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="voice-state-pill" id="voiceStatusPill">AI SPEAKING...</div>
+
+      <div class="ai-subtitle-box">
+        <div class="ai-spoken-text" id="aiSubtitle">"Tomar phone model bolo, ami bole dichhi konta tomar mobile-e cholbe!"</div>
+        <div class="user-heard-text" id="userTranscript"></div>
+      </div>
+
+      <a href="#" id="voiceDownloadCta" class="voice-result-cta" onclick="closeVoiceAI()">
+        ⬇ DOWNLOAD RECOMMENDED BUILD
+      </a>
+    </div>
+
+    <div class="voice-bottom-controls">
+      <button class="mic-tap-btn" id="micBtn" onclick="startListening()">
+        <span>🎙️ TAP TO SPEAK PHONE MODEL</span>
+      </button>
+      <div class="mic-hint">Jemon bolo: "Hello", "Redmi Note 8", "Poco X6 Pro", ba "PC"</div>
+    </div>
+  </section>
+
+  <!-- =======================================================================
+       MAIN APP UI (STACKED CARDS + DOWNLOAD + CREATE ACCOUNT)
+       ======================================================================= -->
   <main class="app-container">
-    <!-- Top Header -->
     <header class="top-header">
       <div class="eyebrow">Garena Classic Vault</div>
       <div class="header-row">
         <h1>FREE FIRE</h1>
         <span class="year-pill">2020</span>
       </div>
-      <button class="ai-open-pill" onclick="toggleAI(true)">
+      <button class="voice-trigger-pill" onclick="openVoiceAI()">
         <span class="ai-dot"></span>
-        <span>AI Guide</span>
+        <span>🎙️ Voice AI</span>
       </button>
     </header>
 
-    <!-- Stacked Cards -->
     <section class="stack-section">
       <div class="stack-viewport" id="stackViewport">
 
@@ -579,7 +819,6 @@
       </div>
     </section>
 
-    <!-- Stats Strip -->
     <section class="stats-strip">
       <div class="stat-item">
         <div class="trusted-shield">
@@ -604,7 +843,6 @@
       </div>
     </section>
 
-    <!-- Description Card -->
     <section class="info-card">
       <div class="info-card-header">
         <h2 class="info-card-title" id="infoTitle">Free Fire 2020 — 32 Bit Classic</h2>
@@ -615,13 +853,11 @@
       </p>
     </section>
 
-    <!-- Primary Download CTA -->
     <a href="https://demo-link.example.com/free-fire-2020-32bit.apk" id="downloadBtn" class="download-cta">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
       <span id="downloadBtnText">DOWNLOAD 32 BIT</span>
     </a>
 
-    <!-- Create Account Footer -->
     <section class="account-box">
       <div class="account-text">
         <h3>Create your Account</h3>
@@ -632,39 +868,6 @@
       </a>
     </section>
   </main>
-
-  <!-- AI ASSISTANT MODAL -->
-  <div class="ai-overlay" id="aiOverlay">
-    <div class="ai-drawer">
-      <div class="ai-header">
-        <div class="ai-profile">
-          <div class="ai-avatar">AI</div>
-          <div class="ai-name-wrap">
-            <h4>BOOYAH AI ASSISTANT</h4>
-            <div class="ai-status"><span class="ai-dot"></span> Online • Device Compatibility Checker</div>
-          </div>
-        </div>
-        <div class="ai-header-actions">
-          <button class="ai-voice-btn" id="voiceToggleBtn" onclick="toggleVoice()" title="Toggle Voice">🔇 Voice</button>
-          <button class="ai-close-btn" onclick="toggleAI(false)">✕ Close</button>
-        </div>
-      </div>
-
-      <div class="ai-messages" id="aiMessages"></div>
-
-      <div class="ai-quick-chips">
-        <button class="chip-btn" onclick="quickReply('Redmi Note 8 (4GB RAM)')">Redmi Note 8</button>
-        <button class="chip-btn" onclick="quickReply('Samsung A12 / 3GB RAM')">3GB RAM Phone</button>
-        <button class="chip-btn" onclick="quickReply('Poco X6 Pro / 8GB RAM')">Poco X6 Pro (8GB)</button>
-        <button class="chip-btn" onclick="quickReply('Windows Laptop / PC')">Windows PC</button>
-      </div>
-
-      <form class="ai-input-bar" onsubmit="handleUserSubmit(event)">
-        <input type="text" id="aiInput" class="ai-input" placeholder="Tomar mobile model ba RAM likho..." autocomplete="off" />
-        <button type="submit" class="ai-send-btn">Send</button>
-      </form>
-    </div>
-  </div>
 
   <script>
     // =========================================================================
@@ -711,7 +914,6 @@
     ];
 
     let activeIndex = 0;
-    let voiceEnabled = false;
     const cards = Array.from(document.querySelectorAll('.stack-card'));
     const pills = Array.from(document.querySelectorAll('.variant-pill'));
 
@@ -768,91 +970,220 @@
     }
 
     // =========================================================================
-    // AI DEVICE CHECKER & VOICE LOGIC
+    // ADVANCED VOICE-TO-VOICE AI ENGINE (SPEECH SYNTHESIS + SPEECH RECOGNITION)
     // =========================================================================
-    const aiOverlay = document.getElementById('aiOverlay');
-    const aiMessages = document.getElementById('aiMessages');
-    const aiInput = document.getElementById('aiInput');
+    const startSplash = document.getElementById('startSplash');
+    const voiceOverlay = document.getElementById('voiceOverlay');
+    const aiOrb = document.getElementById('aiOrb');
+    const voiceStatusPill = document.getElementById('voiceStatusPill');
+    const aiSubtitle = document.getElementById('aiSubtitle');
+    const userTranscript = document.getElementById('userTranscript');
+    const voiceDownloadCta = document.getElementById('voiceDownloadCta');
+    const micBtn = document.getElementById('micBtn');
 
-    function toggleAI(show) {
-      aiOverlay.classList.toggle('hidden', !show);
-      if (show) setTimeout(() => aiInput.focus(), 200);
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    let recognition = null;
+    let isListening = false;
+
+    if (SpeechRecognition) {
+      recognition = new SpeechRecognition();
+      recognition.lang = 'en-IN';
+      recognition.interimResults = false;
+      recognition.maxAlternatives = 1;
+
+      recognition.onstart = () => {
+        isListening = true;
+        aiOrb.classList.remove('speaking');
+        aiOrb.classList.add('listening');
+        voiceStatusPill.textContent = "LISTENING TO YOU...";
+        voiceStatusPill.classList.add('listening-pill');
+        micBtn.innerHTML = "<span>🔴 LISTENING... BOLO TOMAR PHONE MODEL</span>";
+      };
+
+      recognition.onresult = (event) => {
+        const spoken = event.results[0][0].transcript;
+        userTranscript.textContent = `Tumi bolecho: "${spoken}"`;
+        processVoiceCommand(spoken);
+      };
+
+      recognition.onerror = () => {
+        isListening = false;
+        aiOrb.classList.remove('listening');
+        voiceStatusPill.classList.remove('listening-pill');
+        voiceStatusPill.textContent = "TAP ORB TO SPEAK";
+        micBtn.innerHTML = "<span>🎙️ TAP TO SPEAK AGAIN</span>";
+      };
+
+      recognition.onend = () => {
+        isListening = false;
+        aiOrb.classList.remove('listening');
+        voiceStatusPill.classList.remove('listening-pill');
+        micBtn.innerHTML = "<span>🎙️ TAP TO SPEAK PHONE MODEL</span>";
+      };
     }
 
-    function toggleVoice() {
-      voiceEnabled = !voiceEnabled;
-      const btn = document.getElementById('voiceToggleBtn');
-      btn.classList.toggle('active', voiceEnabled);
-      btn.textContent = voiceEnabled ? '🔊 Voice ON' : '🔇 Voice';
-      if (voiceEnabled) speakText("Voice assistant on! Tomar mobile model ba RAM bolo.");
-    }
+    function speakAndThenListen(message, autoListenAfter = true, showDownloadIdx = null) {
+      aiSubtitle.textContent = message;
 
-    function speakText(text) {
-      if (!voiceEnabled || !('speechSynthesis' in window)) return;
+      if (showDownloadIdx !== null) {
+        updateUI(showDownloadIdx);
+        const build = BUILDS[showDownloadIdx];
+        voiceDownloadCta.href = build.url;
+        voiceDownloadCta.textContent = `⬇ ${build.btnText} (${build.size})`;
+        voiceDownloadCta.classList.add('visible');
+      } else {
+        voiceDownloadCta.classList.remove('visible');
+      }
+
+      if (!('speechSynthesis' in window)) {
+        if (autoListenAfter) startListening();
+        return;
+      }
+
       window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(text.replace(/<[^>]*>/g, ''));
-      utter.rate = 1.05;
+      const utter = new SpeechSynthesisUtterance(message);
+      utter.lang = 'en-IN';
+      utter.rate = 1.02;
+      utter.pitch = 1.05;
+
+      utter.onstart = () => {
+        aiOrb.classList.remove('listening');
+        aiOrb.classList.add('speaking');
+        voiceStatusPill.textContent = "AI SPEAKING...";
+        voiceStatusPill.classList.remove('listening-pill');
+      };
+
+      utter.onend = () => {
+        aiOrb.classList.remove('speaking');
+        if (autoListenAfter && recognition) {
+          setTimeout(() => startListening(), 250);
+        } else {
+          voiceStatusPill.textContent = "READY • TAP MIC TO TALK";
+        }
+      };
+
       window.speechSynthesis.speak(utter);
     }
 
-    function addMessage(htmlText, sender = 'bot') {
-      const div = document.createElement('div');
-      div.className = `msg ${sender}`;
-      div.innerHTML = htmlText;
-      aiMessages.appendChild(div);
-      aiMessages.scrollTop = aiMessages.scrollHeight;
-      if (sender === 'bot') speakText(htmlText);
+    function startListening() {
+      if (!recognition) {
+        aiSubtitle.textContent = "Tomar browser voice mic support korche na. Niche 'Manual Select' click koro.";
+        return;
+      }
+      if (isListening) return;
+      window.speechSynthesis.cancel();
+      try {
+        recognition.start();
+      } catch (e) {}
     }
 
-    function analyzeDevice(query) {
-      const q = query.toLowerCase();
+    // Smart Intent Understanding (Handles Greetings, General Questions, & Phone Models)
+    function processVoiceCommand(rawText) {
+      const q = rawText.toLowerCase().trim();
 
-      // Check for PC / Laptop / Emulator
-      if (/(pc|laptop|windows|mac|bluestacks|ldplayer|msi|computer|desktop|x86)/i.test(q)) {
-        updateUI(2);
-        return `🖥️ <b>${query}</b>-er jonno <b>PC Edition (x86)</b> best hobe! Stack-e PC version select kore diyechi.<br><a href="${DEMO_LINKS.ffPc}" class="msg-download-btn" onclick="toggleAI(false)">⬇ Download PC Version (790MB)</a>`;
+      // 1. Greeting Intent ("hello", "hi", "halo", "hey", "ki khobor", "kemon acho")
+      if (/^(hi|hello|halo|hey|helo|ki khobor|kemon acho|namaste|assalamu)/i.test(q) && q.split(' ').length <= 4) {
+        speakAndThenListen(
+          "Hello! Ami tomar Free Fire 2020 AI Assistant. Bolo tomar Free Fire er jonno ki help korbo? Tomar mobile model ba RAM bolo, ami bole dichhi konta cholbe!",
+          true,
+          null
+        );
+        return;
       }
 
-      // Check for Low-end / 32-bit models or 1GB-4GB RAM
-      const isLowRam = /\b(1\s*gb|2\s*gb|3\s*gb|4\s*gb|lite|go|j2|j7|redmi\s*[456789]a?|note\s*[45678]|c11|c21|c30|y11|y12|y15|y20|a03|a10|a12|a20)\b/i.test(q);
-
-      // Check for High-end / 64-bit models or 6GB-16GB RAM
-      const isHighRam = /\b(6\s*gb|8\s*gb|12\s*gb|16\s*gb|pro|ultra|plus|5g|rog|poco\s*x|poco\s*f|oneplus|iphone|s21|s22|s23|s24|note\s*1[0123]|iqoo|realme\s*gt|nothing)\b/i.test(q);
-
-      if (isHighRam && !isLowRam) {
-        updateUI(1);
-        return `🔥 Darun! <b>${query}</b> ekta powerful <b>64-Bit</b> device. Ete <b>Free Fire 2020 — 64 Bit HD</b> ekdom smooth High-FPS-e cholbe!<br><a href="${DEMO_LINKS.ff64Bit}" class="msg-download-btn" onclick="toggleAI(false)">⬇ Download 64-Bit HD (685MB)</a>`;
-      } else {
-        updateUI(0);
-        return `✅ <b>${query}</b>-er jonno <b>Free Fire 2020 — 32 Bit Classic</b> best support korbe! Kono lag chharai smooth cholbe.<br><a href="${DEMO_LINKS.ff32Bit}" class="msg-download-btn" onclick="toggleAI(false)">⬇ Download 32-Bit APK (540MB)</a>`;
+      // 2. Help / What can you do intent
+      if (/(ki help|help korbe|ki korte paro|how to download|ki korbo)/i.test(q) && !/(gb|redmi|samsung|poco|vivo|oppo|realme|iphone|pc|laptop)/i.test(q)) {
+        speakAndThenListen(
+          "Ami tomar phone er model ar RAM check kore bole debo tomar mobile-e 32-Bit naki 64-Bit Free Fire 2020 smooth cholbe. Ekhon tomar phone er naam bolo!",
+          true,
+          null
+        );
+        return;
       }
+
+      // 3. PC / Laptop / Emulator Intent
+      if (/(pc|laptop|windows|computer|desktop|bluestacks|ldplayer|msi|emulator)/i.test(q)) {
+        speakAndThenListen(
+          "Bujhechi! Tomar PC ba Laptop er jonno PC Windows Edition best hobe. Niche download button diye diyechi, click kore download kore nao!",
+          false,
+          2
+        );
+        return;
+      }
+
+      // 4. High-End / 64-Bit Models or 6GB-16GB RAM
+      const isHighEnd = /(6\s*gb|8\s*gb|12\s*gb|16\s*gb|pro|ultra|plus|5g|rog|poco\s*x|poco\s*f|oneplus|iphone|s20|s21|s22|s23|s24|note\s*1[01234]|iqoo|realme\s*gt|nothing|pixel|gaming)/i.test(q);
+
+      // 5. Low-End / 32-Bit Models or 1GB-4GB RAM
+      const isLowEnd = /(1\s*gb|2\s*gb|3\s*gb|4\s*gb|lite|go|j2|j5|j7|redmi\s*[456789]a?|note\s*[456789]|c11|c21|c30|c31|y11|y12|y15|y20|a03|a10|a12|a13|a20|narzo)/i.test(q);
+
+      if (isHighEnd && !isLowEnd) {
+        speakAndThenListen(
+          `Darun! Tomar ${rawText} ekta powerful 64-Bit phone. Ete Free Fire 2020 64-Bit HD High FPS-e ekdom makkhan cholbe! Niche download button ready ache.`,
+          false,
+          1
+        );
+        return;
+      }
+
+      if (isLowEnd) {
+        speakAndThenListen(
+          `Tomar ${rawText} phone er jonno Free Fire 2020 32-Bit Classic best support korbe. Ete kono lag hobe na. Niche download button theke install kore nao!`,
+          false,
+          0
+        );
+        return;
+      }
+
+      // 6. If user said a phone brand without RAM/model clarity (e.g., just "Samsung" or "Redmi" or "Vivo")
+      if (/(samsung|redmi|xiaomi|vivo|oppo|realme|poco|motorola|moto|infinix|tecno|itel|nokia)/i.test(q)) {
+        speakAndThenListen(
+          `Thik ache, ${rawText} bujhechi. Ebar bolo phone-ta koto GB RAM er, ba exact model number ki? Tahole 32-Bit naki 64-Bit bolte parbo.`,
+          true,
+          null
+        );
+        return;
+      }
+
+      // 7. Unrecognized speech -> Ask clearly instead of guessing 32-bit/64-bit
+      speakAndThenListen(
+        `Ami thik shunte paini—tumi bolecho "${rawText}". Tomar mobile er model ba koto GB RAM seta abar ektu porishkar kore bolo!`,
+        true,
+        null
+      );
     }
 
-    function handleUserSubmit(e) {
-      e.preventDefault();
-      const val = aiInput.value.trim();
-      if (!val) return;
-      addMessage(val, 'user');
-      aiInput.value = '';
-      setTimeout(() => {
-        const reply = analyzeDevice(val);
-        addMessage(reply, 'bot');
-      }, 400);
+    // Triggered when user clicks "START TO BEGIN"
+    function startExperience() {
+      startSplash.classList.add('fade-out');
+      voiceOverlay.classList.remove('hidden');
+      userTranscript.textContent = "";
+      speakAndThenListen(
+        "Hello! Tomar Free Fire er jonno ki help korbo? Tomar phone model bolo, ami bole dichhi konta tomar mobile-e cholbe!",
+        true,
+        null
+      );
     }
 
-    function quickReply(text) {
-      addMessage(text, 'user');
-      setTimeout(() => {
-        const reply = analyzeDevice(text);
-        addMessage(reply, 'bot');
-      }, 350);
+    function openVoiceAI() {
+      voiceOverlay.classList.remove('hidden');
+      userTranscript.textContent = "";
+      speakAndThenListen(
+        "Hello! Bolo tomar phone model ba RAM koto? Ami check kore dichhi.",
+        true,
+        null
+      );
     }
 
-    // Initialize UI & Welcome Greeting on Load
+    function closeVoiceAI() {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      if (recognition && isListening) {
+        try { recognition.stop(); } catch (e) {}
+      }
+      voiceOverlay.classList.add('hidden');
+    }
+
     updateUI(0);
-    setTimeout(() => {
-      addMessage("👋 Hey Survivor! Free Fire 2020 download korar age bolo—<b>tomar mobile model ki ba RAM koto?</b> (Naki PC-te khelbe?) Ami bole dichhi tomar jonno <b>32-Bit</b> naki <b>64-Bit</b> support korbe!", 'bot');
-    }, 300);
   </script>
 </body>
 </html>
