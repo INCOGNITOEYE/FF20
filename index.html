@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Free Fire 2020 - Classic Edition</title>
+  <title>Free Fire 2020 - Classic Edition + AI Assistant</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Rajdhani:wght@600;700;800&display=swap" rel="stylesheet">
@@ -14,9 +14,10 @@
       --accent-orange: #ff5722;
       --accent-amber: #ff9800;
       --accent-green: #10b981;
+      --accent-cyan: #06b6d4;
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
-      --border-subtle: rgba(255, 255, 255, 0.09);
+      --border-subtle: rgba(255, 255, 255, 0.1);
     }
 
     * {
@@ -34,13 +35,14 @@
       background-color: var(--bg-dark);
       background-image:
         radial-gradient(circle at 50% 0%, rgba(255, 87, 34, 0.16) 0%, transparent 52%),
-        radial-gradient(circle at 85% 85%, rgba(14, 165, 233, 0.08) 0%, transparent 45%);
+        radial-gradient(circle at 85% 85%, rgba(6, 182, 212, 0.09) 0%, transparent 45%);
       color: var(--text-main);
       display: flex;
       justify-content: center;
     }
 
     .app-container {
+      position: relative;
       width: 100%;
       max-width: 440px;
       height: 100dvh;
@@ -51,8 +53,9 @@
       gap: 8px;
     }
 
-    /* Compact Header below Notch */
+    /* Header */
     .top-header {
+      position: relative;
       text-align: center;
       flex-shrink: 0;
     }
@@ -99,7 +102,42 @@
       box-shadow: 0 3px 10px rgba(255, 87, 34, 0.35);
     }
 
-    /* Compact Stack Section */
+    /* AI Trigger Pill Button on Top Right */
+    .ai-open-pill {
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background: linear-gradient(135deg, rgba(6, 182, 212, 0.22), rgba(255, 87, 34, 0.22));
+      border: 1px solid rgba(6, 182, 212, 0.55);
+      color: #fff;
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 0 12px rgba(6, 182, 212, 0.28);
+    }
+
+    .ai-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #22d3ee;
+      box-shadow: 0 0 8px #22d3ee;
+      animation: pulseDot 1.5s infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.4); opacity: 0.6; }
+    }
+
+    /* Stack Section */
     .stack-section {
       position: relative;
       width: 100%;
@@ -121,10 +159,6 @@
       cursor: grab;
     }
 
-    .stack-viewport:active {
-      cursor: grabbing;
-    }
-
     .stack-card {
       position: absolute;
       top: 0;
@@ -140,53 +174,19 @@
       user-select: none;
     }
 
-    .stack-card.pos-0 {
-      transform: translate3d(0, 0, 0) scale(1);
-      z-index: 30;
-      opacity: 1;
-      filter: brightness(1);
-    }
+    .stack-card.pos-0 { transform: translate3d(0, 0, 0) scale(1); z-index: 30; opacity: 1; filter: brightness(1); }
+    .stack-card.pos-1 { transform: translate3d(11%, 4px, -50px) scale(0.94); z-index: 20; opacity: 0.85; filter: brightness(0.7); }
+    .stack-card.pos-2 { transform: translate3d(20%, 8px, -100px) scale(0.88); z-index: 10; opacity: 0.55; filter: brightness(0.5); }
 
-    .stack-card.pos-1 {
-      transform: translate3d(11%, 4px, -50px) scale(0.94);
-      z-index: 20;
-      opacity: 0.85;
-      filter: brightness(0.7);
-    }
-
-    .stack-card.pos-2 {
-      transform: translate3d(20%, 8px, -100px) scale(0.88);
-      z-index: 10;
-      opacity: 0.55;
-      filter: brightness(0.5);
-    }
-
-    .card-banner {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-    }
-
+    .card-banner { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
     .card-gradient-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        180deg,
-        rgba(9, 11, 16, 0.15) 0%,
-        rgba(9, 11, 16, 0.45) 45%,
-        rgba(9, 11, 16, 0.94) 100%
-      );
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(9,11,16,0.15) 0%, rgba(9,11,16,0.45) 45%, rgba(9,11,16,0.94) 100%);
     }
 
     .card-top-bar {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      position: relative; z-index: 2;
+      display: flex; justify-content: space-between; align-items: center;
       padding: 10px 12px;
     }
 
@@ -196,328 +196,331 @@
       border: 1px solid rgba(255, 255, 255, 0.18);
       color: #fff;
       font-family: 'Rajdhani', sans-serif;
-      font-weight: 700;
-      font-size: 11px;
-      letter-spacing: 0.8px;
-      padding: 3px 10px;
-      border-radius: 999px;
-      text-transform: uppercase;
+      font-weight: 700; font-size: 11px; letter-spacing: 0.8px;
+      padding: 3px 10px; border-radius: 999px;
     }
 
     .share-btn {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.92);
-      color: #0f172a;
-      border: none;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
+      width: 28px; height: 28px; border-radius: 50%;
+      background: rgba(255, 255, 255, 0.92); color: #0f172a;
+      border: none; display: flex; align-items: center; justify-content: center; cursor: pointer;
     }
 
     .card-bottom-info {
-      position: absolute;
-      bottom: 12px;
-      left: 12px;
-      right: 12px;
-      z-index: 2;
-      display: flex;
-      align-items: center;
-      gap: 11px;
+      position: absolute; bottom: 12px; left: 12px; right: 12px; z-index: 2;
+      display: flex; align-items: center; gap: 11px;
     }
 
     .app-icon-box {
-      width: 54px;
-      height: 54px;
-      border-radius: 13px;
-      overflow: hidden;
-      flex-shrink: 0;
-      border: 2px solid #000000;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.75);
-      background: #000;
+      width: 54px; height: 54px; border-radius: 13px; overflow: hidden; flex-shrink: 0;
+      border: 2px solid #000; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.75); background: #000;
     }
+    .app-icon-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .app-main-title { font-size: 18px; font-weight: 800; color: #fff; line-height: 1.1; }
+    .app-sub-variant { font-size: 12.5px; font-weight: 600; color: var(--accent-amber); }
 
-    .app-icon-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .app-title-group {
-      display: flex;
-      flex-direction: column;
-      gap: 1px;
-    }
-
-    .app-main-title {
-      font-size: 18px;
-      font-weight: 800;
-      color: #ffffff;
-      line-height: 1.1;
-    }
-
-    .app-sub-variant {
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--accent-amber);
-    }
-
-    /* Pill Selector + Slide Hint */
     .slider-controls {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-top: 8px;
-      flex-shrink: 0;
+      display: flex; align-items: center; justify-content: space-between;
+      margin-top: 8px; flex-shrink: 0;
     }
 
-    .variant-pills {
-      display: flex;
-      gap: 6px;
-    }
-
+    .variant-pills { display: flex; gap: 6px; }
     .variant-pill {
-      background: var(--surface);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-muted);
-      font-family: 'Rajdhani', sans-serif;
-      font-weight: 700;
-      font-size: 12px;
-      padding: 4px 11px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: all 0.2s ease;
+      background: var(--surface); border: 1px solid var(--border-subtle);
+      color: var(--text-muted); font-family: 'Rajdhani', sans-serif;
+      font-weight: 700; font-size: 12px; padding: 4px 11px; border-radius: 999px; cursor: pointer;
     }
-
     .variant-pill.active {
-      background: rgba(255, 87, 34, 0.18);
-      border-color: var(--accent-orange);
-      color: #fff;
+      background: rgba(255, 87, 34, 0.18); border-color: var(--accent-orange); color: #fff;
     }
 
-    .swipe-hint {
-      font-size: 11px;
-      color: var(--text-muted);
-      display: flex;
-      align-items: center;
-      gap: 4px;
-    }
+    .swipe-hint { font-size: 11px; color: var(--text-muted); display: flex; align-items: center; gap: 4px; }
 
-    /* Compact 4-Column Aptoide Stats Strip */
+    /* Stats Bar */
     .stats-strip {
-      display: grid;
-      grid-template-columns: 0.85fr 1fr 1fr 1fr;
-      align-items: center;
-      background: var(--surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: 14px;
-      padding: 9px 6px;
-      text-align: center;
-      flex-shrink: 0;
+      display: grid; grid-template-columns: 0.85fr 1fr 1fr 1fr; align-items: center;
+      background: var(--surface); border: 1px solid var(--border-subtle);
+      border-radius: 14px; padding: 9px 6px; text-align: center; flex-shrink: 0;
     }
-
-    .stat-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 1px;
-      position: relative;
-    }
-
+    .stat-item { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; position: relative; }
     .stat-item:not(:last-child)::after {
-      content: "";
-      position: absolute;
-      right: 0;
-      top: 15%;
-      height: 70%;
-      width: 1px;
-      background: var(--border-subtle);
+      content: ""; position: absolute; right: 0; top: 15%; height: 70%; width: 1px; background: var(--border-subtle);
     }
-
     .trusted-shield {
-      width: 22px;
-      height: 22px;
-      border-radius: 6px;
-      background: rgba(16, 185, 129, 0.15);
-      color: var(--accent-green);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      width: 22px; height: 22px; border-radius: 6px; background: rgba(16, 185, 129, 0.15);
+      color: var(--accent-green); display: flex; align-items: center; justify-content: center;
     }
+    .trusted-label { font-size: 11px; font-weight: 700; color: var(--accent-green); }
+    .stat-top { font-size: 10px; color: var(--text-muted); }
+    .stat-val { font-size: 14.5px; font-weight: 800; color: var(--text-main); line-height: 1.15; }
+    .stat-sub { font-size: 9.5px; color: var(--text-muted); }
+    .stars { font-size: 10px; color: var(--accent-amber); letter-spacing: 0.5px; }
 
-    .trusted-label {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--accent-green);
-    }
-
-    .stat-top {
-      font-size: 10px;
-      color: var(--text-muted);
-    }
-
-    .stat-val {
-      font-size: 14.5px;
-      font-weight: 800;
-      color: var(--text-main);
-      line-height: 1.15;
-    }
-
-    .stat-sub {
-      font-size: 9.5px;
-      color: var(--text-muted);
-    }
-
-    .stars {
-      font-size: 10px;
-      color: var(--accent-amber);
-      letter-spacing: 0.5px;
-    }
-
-    /* Compact Info Card */
+    /* Info Card */
     .info-card {
-      background: var(--surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: 14px;
-      padding: 11px 14px;
-      flex-shrink: 0;
+      background: var(--surface); border: 1px solid var(--border-subtle);
+      border-radius: 14px; padding: 11px 14px; flex-shrink: 0;
     }
-
-    .info-card-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 4px;
-    }
-
-    .info-card-title {
-      font-family: 'Rajdhani', sans-serif;
-      font-size: 15px;
-      font-weight: 700;
-      color: #fff;
-    }
-
+    .info-card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
+    .info-card-title { font-family: 'Rajdhani', sans-serif; font-size: 15px; font-weight: 700; color: #fff; }
     .version-tag {
-      font-size: 10px;
-      font-weight: 700;
-      color: var(--accent-orange);
-      background: rgba(255, 87, 34, 0.14);
-      padding: 2px 8px;
-      border-radius: 5px;
+      font-size: 10px; font-weight: 700; color: var(--accent-orange);
+      background: rgba(255, 87, 34, 0.14); padding: 2px 8px; border-radius: 5px;
     }
-
     .info-card-desc {
-      font-size: 12px;
-      line-height: 1.42;
-      color: #cbd5e1;
-      display: -webkit-box;
-      -webkit-line-clamp: 3;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
+      font-size: 12px; line-height: 1.42; color: #cbd5e1;
+      display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
     }
 
-    /* Primary Download CTA */
+    /* Download CTA */
     .download-cta {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      width: 100%;
-      padding: 13px 20px;
-      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      width: 100%; padding: 13px 20px; border-radius: 14px;
       background: linear-gradient(90deg, #ff5722 0%, #ff7849 100%);
-      color: #ffffff;
-      font-size: 15px;
-      font-weight: 800;
-      letter-spacing: 0.8px;
-      text-transform: uppercase;
-      text-decoration: none;
-      box-shadow: 0 8px 20px rgba(255, 87, 34, 0.38);
-      transition: transform 0.15s ease;
-      flex-shrink: 0;
+      color: #ffffff; font-size: 15px; font-weight: 800; letter-spacing: 0.8px;
+      text-transform: uppercase; text-decoration: none;
+      box-shadow: 0 8px 20px rgba(255, 87, 34, 0.38); flex-shrink: 0;
     }
 
-    .download-cta:active {
-      transform: scale(0.98);
-    }
-
-    /* Compact Create Account Footer Bar */
+    /* Account Footer */
     .account-box {
       background: linear-gradient(145deg, rgba(28, 34, 48, 0.9), rgba(20, 24, 34, 0.95));
-      border: 1px solid rgba(255, 152, 0, 0.25);
-      border-radius: 14px;
-      padding: 10px 14px;
+      border: 1px solid rgba(255, 152, 0, 0.25); border-radius: 14px;
+      padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-shrink: 0;
+    }
+    .account-text h3 { font-size: 13.5px; font-weight: 700; color: #fff; }
+    .account-text p { font-size: 11px; color: var(--text-muted); }
+    .account-link-btn {
+      flex-shrink: 0; padding: 8px 13px; border-radius: 10px;
+      background: rgba(255, 152, 0, 0.14); border: 1px solid var(--accent-amber);
+      color: var(--accent-amber); font-size: 12px; font-weight: 700; text-decoration: none;
+    }
+
+    /* =====================================================================
+       AI GAMING ASSISTANT MODAL OVERLAY
+       ===================================================================== */
+    .ai-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(5, 7, 11, 0.78);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px;
+      opacity: 1;
+      transition: opacity 0.3s ease;
+    }
+
+    .ai-overlay.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .ai-drawer {
+      width: 100%;
+      max-width: 420px;
+      background: linear-gradient(180deg, #161c2a 0%, #0e121b 100%);
+      border: 1px solid rgba(6, 182, 212, 0.4);
+      border-radius: 22px;
+      box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.85), 0 0 25px rgba(6, 182, 212, 0.18);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      max-height: 80dvh;
+      transform: translateY(0);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .ai-overlay.hidden .ai-drawer {
+      transform: translateY(30px);
+    }
+
+    .ai-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      flex-shrink: 0;
+      padding: 12px 16px;
+      background: rgba(255, 255, 255, 0.03);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
 
-    .account-text h3 {
-      font-size: 13.5px;
-      font-weight: 700;
-      color: #fff;
+    .ai-profile { display: flex; align-items: center; gap: 10px; }
+
+    .ai-avatar {
+      width: 36px; height: 36px; border-radius: 11px;
+      background: linear-gradient(135deg, #06b6d4, #ff5722);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Rajdhani', sans-serif; font-weight: 800; font-size: 16px; color: #fff;
+      box-shadow: 0 4px 12px rgba(6, 182, 212, 0.35);
     }
 
-    .account-text p {
+    .ai-name-wrap h4 {
+      font-family: 'Rajdhani', sans-serif; font-size: 16px; font-weight: 800; color: #fff; letter-spacing: 0.4px;
+    }
+
+    .ai-status { font-size: 11px; color: #22d3ee; display: flex; align-items: center; gap: 5px; }
+
+    .ai-header-actions { display: flex; align-items: center; gap: 8px; }
+
+    .ai-voice-btn, .ai-close-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #cbd5e1;
+      border-radius: 9px;
+      padding: 5px 9px;
       font-size: 11px;
-      color: var(--text-muted);
+      font-weight: 600;
+      cursor: pointer;
     }
 
-    .account-link-btn {
-      flex-shrink: 0;
+    .ai-voice-btn.active {
+      background: rgba(6, 182, 212, 0.22);
+      border-color: #22d3ee;
+      color: #22d3ee;
+    }
+
+    .ai-messages {
+      padding: 14px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 185px;
+      max-height: 280px;
+    }
+
+    .msg {
+      max-width: 86%;
+      padding: 10px 13px;
+      border-radius: 14px;
+      font-size: 13px;
+      line-height: 1.45;
+      animation: msgFade 0.25s ease;
+    }
+
+    @keyframes msgFade {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .msg.bot {
+      align-self: flex-start;
+      background: #1e2638;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: #f1f5f9;
+      border-bottom-left-radius: 4px;
+    }
+
+    .msg.user {
+      align-self: flex-end;
+      background: linear-gradient(135deg, #ff5722, #ff7849);
+      color: #fff;
+      font-weight: 500;
+      border-bottom-right-radius: 4px;
+    }
+
+    .msg-download-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
       padding: 8px 13px;
-      border-radius: 10px;
-      background: rgba(255, 152, 0, 0.14);
-      border: 1px solid var(--accent-amber);
-      color: var(--accent-amber);
-      font-size: 12px;
+      background: linear-gradient(90deg, #10b981, #059669);
+      color: #fff;
       font-weight: 700;
+      font-size: 12px;
+      border-radius: 9px;
       text-decoration: none;
-      transition: all 0.2s ease;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35);
     }
 
-    .account-link-btn:hover {
-      background: var(--accent-amber);
+    .ai-quick-chips {
+      display: flex;
+      gap: 6px;
+      padding: 0 14px 10px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .ai-quick-chips::-webkit-scrollbar { display: none; }
+
+    .chip-btn {
+      flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #e2e8f0;
+      font-size: 11.5px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .ai-input-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      background: #0b0e16;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .ai-input {
+      flex: 1;
+      background: #161c2a;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 10px 12px;
+      color: #fff;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .ai-input::placeholder { color: #64748b; }
+
+    .ai-send-btn {
+      background: linear-gradient(135deg, #ff5722, #ff9800);
+      border: none;
       color: #090b10;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      cursor: pointer;
     }
   </style>
 </head>
 <body>
 
   <main class="app-container">
-    <!-- Top Heading Safely Below Notch -->
+    <!-- Top Header -->
     <header class="top-header">
       <div class="eyebrow">Garena Classic Vault</div>
       <div class="header-row">
         <h1>FREE FIRE</h1>
         <span class="year-pill">2020</span>
       </div>
+      <button class="ai-open-pill" onclick="toggleAI(true)">
+        <span class="ai-dot"></span>
+        <span>AI Guide</span>
+      </button>
     </header>
 
-    <!-- Stacked Cards (Slide to switch between 32 Bit, 64 Bit & PC) -->
+    <!-- Stacked Cards -->
     <section class="stack-section">
       <div class="stack-viewport" id="stackViewport">
 
-        <!-- Card 0: Free Fire 32 Bit -->
         <article class="stack-card pos-0" data-index="0">
           <img src="./ff_banner.png" alt="Free Fire 2020 Banner" class="card-banner" />
           <div class="card-gradient-overlay"></div>
           <div class="card-top-bar">
             <span class="arch-badge">32-BIT APK</span>
             <button class="share-btn" onclick="shareBuild()" title="Share">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
             </button>
           </div>
           <div class="card-bottom-info">
-            <div class="app-icon-box">
-              <img src="./ff_logo.png" alt="Free Fire 2020 Logo" />
-            </div>
+            <div class="app-icon-box"><img src="./ff_logo.png" alt="Free Fire 2020 Logo" /></div>
             <div class="app-title-group">
               <div class="app-main-title">Free Fire 2020</div>
               <div class="app-sub-variant">32 Bit • Lite &amp; Smooth</div>
@@ -525,20 +528,17 @@
           </div>
         </article>
 
-        <!-- Card 1: FF 64 Bit -->
         <article class="stack-card pos-1" data-index="1">
           <img src="./ff_banner.png" alt="Free Fire 2020 64 Bit" class="card-banner" />
           <div class="card-gradient-overlay"></div>
           <div class="card-top-bar">
             <span class="arch-badge">64-BIT HD APK</span>
             <button class="share-btn" onclick="shareBuild()" title="Share">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
             </button>
           </div>
           <div class="card-bottom-info">
-            <div class="app-icon-box">
-              <img src="./ff_logo.png" alt="Free Fire 2020 Logo" />
-            </div>
+            <div class="app-icon-box"><img src="./ff_logo.png" alt="Free Fire 2020 Logo" /></div>
             <div class="app-title-group">
               <div class="app-main-title">Free Fire 2020</div>
               <div class="app-sub-variant">64 Bit • High FPS Edition</div>
@@ -546,20 +546,17 @@
           </div>
         </article>
 
-        <!-- Card 2: FF PC -->
         <article class="stack-card pos-2" data-index="2">
           <img src="./ff_banner.png" alt="Free Fire 2020 PC" class="card-banner" />
           <div class="card-gradient-overlay"></div>
           <div class="card-top-bar">
             <span class="arch-badge">PC WINDOWS</span>
             <button class="share-btn" onclick="shareBuild()" title="Share">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
             </button>
           </div>
           <div class="card-bottom-info">
-            <div class="app-icon-box">
-              <img src="./ff_logo.png" alt="Free Fire 2020 Logo" />
-            </div>
+            <div class="app-icon-box"><img src="./ff_logo.png" alt="Free Fire 2020 Logo" /></div>
             <div class="app-title-group">
               <div class="app-main-title">Free Fire 2020</div>
               <div class="app-sub-variant">PC • Emulator Optimized</div>
@@ -569,7 +566,6 @@
 
       </div>
 
-      <!-- Quick Pill Selector + Slide Hint -->
       <div class="slider-controls">
         <div class="variant-pills">
           <button class="variant-pill active" onclick="selectCard(0)">32 Bit</button>
@@ -583,7 +579,7 @@
       </div>
     </section>
 
-    <!-- Aptoide-Style Trust & Metrics Bar -->
+    <!-- Stats Strip -->
     <section class="stats-strip">
       <div class="stat-item">
         <div class="trusted-shield">
@@ -608,7 +604,7 @@
       </div>
     </section>
 
-    <!-- Dynamic Description Box -->
+    <!-- Description Card -->
     <section class="info-card">
       <div class="info-card-header">
         <h2 class="info-card-title" id="infoTitle">Free Fire 2020 — 32 Bit Classic</h2>
@@ -621,11 +617,11 @@
 
     <!-- Primary Download CTA -->
     <a href="https://demo-link.example.com/free-fire-2020-32bit.apk" id="downloadBtn" class="download-cta">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
       <span id="downloadBtnText">DOWNLOAD 32 BIT</span>
     </a>
 
-    <!-- Create Your Account Option -->
+    <!-- Create Account Footer -->
     <section class="account-box">
       <div class="account-text">
         <h3>Create your Account</h3>
@@ -637,15 +633,48 @@
     </section>
   </main>
 
+  <!-- AI ASSISTANT MODAL -->
+  <div class="ai-overlay" id="aiOverlay">
+    <div class="ai-drawer">
+      <div class="ai-header">
+        <div class="ai-profile">
+          <div class="ai-avatar">AI</div>
+          <div class="ai-name-wrap">
+            <h4>BOOYAH AI ASSISTANT</h4>
+            <div class="ai-status"><span class="ai-dot"></span> Online • Device Compatibility Checker</div>
+          </div>
+        </div>
+        <div class="ai-header-actions">
+          <button class="ai-voice-btn" id="voiceToggleBtn" onclick="toggleVoice()" title="Toggle Voice">🔇 Voice</button>
+          <button class="ai-close-btn" onclick="toggleAI(false)">✕ Close</button>
+        </div>
+      </div>
+
+      <div class="ai-messages" id="aiMessages"></div>
+
+      <div class="ai-quick-chips">
+        <button class="chip-btn" onclick="quickReply('Redmi Note 8 (4GB RAM)')">Redmi Note 8</button>
+        <button class="chip-btn" onclick="quickReply('Samsung A12 / 3GB RAM')">3GB RAM Phone</button>
+        <button class="chip-btn" onclick="quickReply('Poco X6 Pro / 8GB RAM')">Poco X6 Pro (8GB)</button>
+        <button class="chip-btn" onclick="quickReply('Windows Laptop / PC')">Windows PC</button>
+      </div>
+
+      <form class="ai-input-bar" onsubmit="handleUserSubmit(event)">
+        <input type="text" id="aiInput" class="ai-input" placeholder="Tomar mobile model ba RAM likho..." autocomplete="off" />
+        <button type="submit" class="ai-send-btn">Send</button>
+      </form>
+    </div>
+  </div>
+
   <script>
     // =========================================================================
     // [DEMO LINKS] EKHANE TOMAR REAL DOWNLOAD & ACCOUNT LINK GULO BOSHAO:
     // =========================================================================
     const DEMO_LINKS = {
-      ff32Bit: "https://vplink.in/UWWtAq",
-      ff64Bit: "https://vplink.in/WuVw",
-      ffPc:    "https://vplink.in/l46Nuj",
-      createAccount: "https://register157.nostalgicff.in"
+      ff32Bit: "https://demo-link.example.com/free-fire-2020-32bit.apk",
+      ff64Bit: "https://demo-link.example.com/free-fire-2020-64bit.apk",
+      ffPc:    "https://demo-link.example.com/free-fire-2020-pc-setup.exe",
+      createAccount: "https://demo-link.example.com/create-account"
     };
 
     const BUILDS = [
@@ -682,6 +711,7 @@
     ];
 
     let activeIndex = 0;
+    let voiceEnabled = false;
     const cards = Array.from(document.querySelectorAll('.stack-card'));
     const pills = Array.from(document.querySelectorAll('.variant-pill'));
 
@@ -689,16 +719,12 @@
 
     function updateUI(index) {
       activeIndex = (index + BUILDS.length) % BUILDS.length;
-
       cards.forEach((card, i) => {
         card.classList.remove('pos-0', 'pos-1', 'pos-2');
         const relPos = (i - activeIndex + BUILDS.length) % BUILDS.length;
         card.classList.add(`pos-${relPos}`);
       });
-
-      pills.forEach((pill, i) => {
-        pill.classList.toggle('active', i === activeIndex);
-      });
+      pills.forEach((pill, i) => pill.classList.toggle('active', i === activeIndex));
 
       const build = BUILDS[activeIndex];
       document.getElementById('infoTitle').textContent = build.title;
@@ -718,48 +744,115 @@
     cards.forEach((card, idx) => {
       card.addEventListener('click', (e) => {
         if (e.target.closest('.share-btn')) return;
-        if (idx !== activeIndex) {
-          updateUI(idx);
-        }
+        if (idx !== activeIndex) updateUI(idx);
       });
     });
 
     const viewport = document.getElementById('stackViewport');
-    let startX = 0;
-    let isDragging = false;
-
-    viewport.addEventListener('pointerdown', (e) => {
-      startX = e.clientX;
-      isDragging = true;
-    });
-
+    let startX = 0, isDragging = false;
+    viewport.addEventListener('pointerdown', (e) => { startX = e.clientX; isDragging = true; });
     viewport.addEventListener('pointerup', (e) => {
       if (!isDragging) return;
       isDragging = false;
       const diffX = e.clientX - startX;
-      if (Math.abs(diffX) > 30) {
-        if (diffX < 0) {
-          updateUI(activeIndex + 1);
-        } else {
-          updateUI(activeIndex - 1);
-        }
-      }
+      if (Math.abs(diffX) > 30) updateUI(diffX < 0 ? activeIndex + 1 : activeIndex - 1);
     });
 
     function shareBuild() {
       const build = BUILDS[activeIndex];
       if (navigator.share) {
-        navigator.share({
-          title: build.title,
-          text: build.desc,
-          url: window.location.href
-        }).catch(() => {});
+        navigator.share({ title: build.title, text: build.desc, url: window.location.href }).catch(() => {});
       } else {
         alert("Link copied: " + build.url);
       }
     }
 
+    // =========================================================================
+    // AI DEVICE CHECKER & VOICE LOGIC
+    // =========================================================================
+    const aiOverlay = document.getElementById('aiOverlay');
+    const aiMessages = document.getElementById('aiMessages');
+    const aiInput = document.getElementById('aiInput');
+
+    function toggleAI(show) {
+      aiOverlay.classList.toggle('hidden', !show);
+      if (show) setTimeout(() => aiInput.focus(), 200);
+    }
+
+    function toggleVoice() {
+      voiceEnabled = !voiceEnabled;
+      const btn = document.getElementById('voiceToggleBtn');
+      btn.classList.toggle('active', voiceEnabled);
+      btn.textContent = voiceEnabled ? '🔊 Voice ON' : '🔇 Voice';
+      if (voiceEnabled) speakText("Voice assistant on! Tomar mobile model ba RAM bolo.");
+    }
+
+    function speakText(text) {
+      if (!voiceEnabled || !('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text.replace(/<[^>]*>/g, ''));
+      utter.rate = 1.05;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function addMessage(htmlText, sender = 'bot') {
+      const div = document.createElement('div');
+      div.className = `msg ${sender}`;
+      div.innerHTML = htmlText;
+      aiMessages.appendChild(div);
+      aiMessages.scrollTop = aiMessages.scrollHeight;
+      if (sender === 'bot') speakText(htmlText);
+    }
+
+    function analyzeDevice(query) {
+      const q = query.toLowerCase();
+
+      // Check for PC / Laptop / Emulator
+      if (/(pc|laptop|windows|mac|bluestacks|ldplayer|msi|computer|desktop|x86)/i.test(q)) {
+        updateUI(2);
+        return `🖥️ <b>${query}</b>-er jonno <b>PC Edition (x86)</b> best hobe! Stack-e PC version select kore diyechi.<br><a href="${DEMO_LINKS.ffPc}" class="msg-download-btn" onclick="toggleAI(false)">⬇ Download PC Version (790MB)</a>`;
+      }
+
+      // Check for Low-end / 32-bit models or 1GB-4GB RAM
+      const isLowRam = /\b(1\s*gb|2\s*gb|3\s*gb|4\s*gb|lite|go|j2|j7|redmi\s*[456789]a?|note\s*[45678]|c11|c21|c30|y11|y12|y15|y20|a03|a10|a12|a20)\b/i.test(q);
+
+      // Check for High-end / 64-bit models or 6GB-16GB RAM
+      const isHighRam = /\b(6\s*gb|8\s*gb|12\s*gb|16\s*gb|pro|ultra|plus|5g|rog|poco\s*x|poco\s*f|oneplus|iphone|s21|s22|s23|s24|note\s*1[0123]|iqoo|realme\s*gt|nothing)\b/i.test(q);
+
+      if (isHighRam && !isLowRam) {
+        updateUI(1);
+        return `🔥 Darun! <b>${query}</b> ekta powerful <b>64-Bit</b> device. Ete <b>Free Fire 2020 — 64 Bit HD</b> ekdom smooth High-FPS-e cholbe!<br><a href="${DEMO_LINKS.ff64Bit}" class="msg-download-btn" onclick="toggleAI(false)">⬇ Download 64-Bit HD (685MB)</a>`;
+      } else {
+        updateUI(0);
+        return `✅ <b>${query}</b>-er jonno <b>Free Fire 2020 — 32 Bit Classic</b> best support korbe! Kono lag chharai smooth cholbe.<br><a href="${DEMO_LINKS.ff32Bit}" class="msg-download-btn" onclick="toggleAI(false)">⬇ Download 32-Bit APK (540MB)</a>`;
+      }
+    }
+
+    function handleUserSubmit(e) {
+      e.preventDefault();
+      const val = aiInput.value.trim();
+      if (!val) return;
+      addMessage(val, 'user');
+      aiInput.value = '';
+      setTimeout(() => {
+        const reply = analyzeDevice(val);
+        addMessage(reply, 'bot');
+      }, 400);
+    }
+
+    function quickReply(text) {
+      addMessage(text, 'user');
+      setTimeout(() => {
+        const reply = analyzeDevice(text);
+        addMessage(reply, 'bot');
+      }, 350);
+    }
+
+    // Initialize UI & Welcome Greeting on Load
     updateUI(0);
+    setTimeout(() => {
+      addMessage("👋 Hey Survivor! Free Fire 2020 download korar age bolo—<b>tomar mobile model ki ba RAM koto?</b> (Naki PC-te khelbe?) Ami bole dichhi tomar jonno <b>32-Bit</b> naki <b>64-Bit</b> support korbe!", 'bot');
+    }, 300);
   </script>
 </body>
 </html>
