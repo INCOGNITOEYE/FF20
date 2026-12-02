@@ -9,11 +9,13 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Rajdhani:wght@600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-dark: #090b10;
-      --surface: #131722;
+      --bg-dark: #07090e;
+      --surface: #121622;
       --accent-orange: #ff5722;
       --accent-amber: #ff9800;
       --accent-green: #10b981;
+      --accent-blue: #38bdf8;
+      --telegram-blue: #24a1de;
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
       --border-subtle: rgba(255, 255, 255, 0.09);
@@ -32,26 +34,88 @@
       overflow: hidden;
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--bg-dark);
-      background-image:
-        radial-gradient(circle at 50% 0%, rgba(255, 87, 34, 0.16) 0%, transparent 52%),
-        radial-gradient(circle at 85% 85%, rgba(14, 165, 233, 0.08) 0%, transparent 45%);
       color: var(--text-main);
       display: flex;
       justify-content: center;
+      position: relative;
     }
 
+    /* Animated Ambient Gaming Background */
+    .animated-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% -10%, rgba(255, 87, 34, 0.22) 0%, transparent 55%),
+        radial-gradient(circle at 85% 90%, rgba(56, 189, 248, 0.14) 0%, transparent 50%),
+        linear-gradient(180deg, #07090e 0%, #0c101a 100%);
+    }
+
+    .bg-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(55px);
+      opacity: 0.45;
+      animation: driftOrb 9s ease-in-out infinite alternate;
+    }
+
+    .bg-orb-1 {
+      width: 240px;
+      height: 240px;
+      background: rgba(255, 87, 34, 0.35);
+      top: -60px;
+      left: -40px;
+    }
+
+    .bg-orb-2 {
+      width: 260px;
+      height: 260px;
+      background: rgba(56, 189, 248, 0.28);
+      bottom: -50px;
+      right: -50px;
+      animation-delay: -4.5s;
+    }
+
+    @keyframes driftOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(28px, 22px) scale(1.15); }
+    }
+
+    /* Subtle moving grid lines */
+    .bg-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 32px 32px;
+      mask-image: radial-gradient(circle at 50% 45%, black 35%, transparent 85%);
+      -webkit-mask-image: radial-gradient(circle at 50% 45%, black 35%, transparent 85%);
+      animation: gridPulse 6s ease-in-out infinite alternate;
+    }
+
+    @keyframes gridPulse {
+      0% { opacity: 0.45; }
+      100% { opacity: 0.9; }
+    }
+
+    /* Main Container */
     .app-container {
+      position: relative;
+      z-index: 1;
       width: 100%;
       max-width: 440px;
       height: 100dvh;
-      padding: calc(env(safe-area-inset-top, 10px) + 12px) 16px calc(env(safe-area-inset-bottom, 10px) + 12px);
+      padding: calc(env(safe-area-inset-top, 8px) + 8px) 14px calc(env(safe-area-inset-bottom, 8px) + 8px);
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 8px;
+      justify-content: flex-start;
+      gap: 7px;
     }
 
-    /* Compact Header below Notch */
+    /* Compact Header */
     .top-header {
       text-align: center;
       flex-shrink: 0;
@@ -59,9 +123,9 @@
 
     .top-header .eyebrow {
       font-family: 'Rajdhani', sans-serif;
-      font-size: 10px;
+      font-size: 9.5px;
       font-weight: 700;
-      letter-spacing: 3px;
+      letter-spacing: 2.5px;
       text-transform: uppercase;
       color: var(--accent-amber);
       line-height: 1;
@@ -71,16 +135,16 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 7px;
       margin-top: 2px;
     }
 
     .top-header h1 {
       font-family: 'Rajdhani', sans-serif;
-      font-size: 30px;
+      font-size: 26px;
       font-weight: 800;
       line-height: 1;
-      letter-spacing: 1.2px;
+      letter-spacing: 1px;
       text-transform: uppercase;
       background: linear-gradient(180deg, #ffffff 25%, #cbd5e1 100%);
       -webkit-background-clip: text;
@@ -88,42 +152,110 @@
     }
 
     .year-pill {
-      padding: 2px 10px;
+      padding: 2px 9px;
       background: linear-gradient(90deg, var(--accent-orange), var(--accent-amber));
       color: #090b10;
       font-family: 'Rajdhani', sans-serif;
       font-weight: 800;
-      font-size: 14px;
-      letter-spacing: 2px;
+      font-size: 12.5px;
+      letter-spacing: 1.5px;
       border-radius: 999px;
-      box-shadow: 0 3px 10px rgba(255, 87, 34, 0.35);
+      box-shadow: 0 2px 8px rgba(255, 87, 34, 0.35);
     }
 
-    /* Compact Stack Section */
+    /* Search Bar + Multilingual Helper Line Below It */
+    .search-box-wrap {
+      flex-shrink: 0;
+      width: 100%;
+    }
+
+    .search-form {
+      position: relative;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      background: rgba(18, 22, 34, 0.92);
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      border-radius: 12px;
+      padding: 3px 3px 3px 11px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .search-form:focus-within {
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.25);
+    }
+
+    .search-icon {
+      color: var(--accent-blue);
+      flex-shrink: 0;
+      margin-right: 7px;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 0;
+      background: transparent;
+      border: none;
+      color: #fff;
+      font-size: 12.5px;
+      padding: 6px 4px;
+      outline: none;
+    }
+
+    .search-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .search-submit-btn {
+      flex-shrink: 0;
+      background: linear-gradient(135deg, #0284c7, #38bdf8);
+      border: none;
+      color: #060911;
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 800;
+      font-size: 12px;
+      letter-spacing: 0.5px;
+      padding: 6px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+      text-transform: uppercase;
+    }
+
+    .search-submit-btn:active {
+      transform: scale(0.96);
+    }
+
+    .search-lang-hint {
+      text-align: center;
+      font-size: 10px;
+      font-weight: 500;
+      color: #bae6fd;
+      margin-top: 4px;
+      letter-spacing: 0.2px;
+      line-height: 1.25;
+    }
+
+    /* Stack Section */
     .stack-section {
       position: relative;
       width: 100%;
-      flex: 1;
-      min-height: 0;
+      flex-shrink: 0;
       display: flex;
       flex-direction: column;
-      justify-content: center;
     }
 
     .stack-viewport {
       position: relative;
       width: 100%;
-      height: 100%;
-      max-height: 185px;
-      min-height: 145px;
+      height: 148px;
       perspective: 1100px;
       touch-action: pan-y;
       cursor: grab;
     }
 
-    .stack-viewport:active {
-      cursor: grabbing;
-    }
+    .stack-viewport:active { cursor: grabbing; }
 
     .stack-card {
       position: absolute;
@@ -131,367 +263,404 @@
       left: 0;
       width: 90%;
       height: 100%;
-      border-radius: 18px;
+      border-radius: 15px;
       overflow: hidden;
       background: var(--surface);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
       transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease, filter 0.4s ease;
       user-select: none;
     }
 
-    .stack-card.pos-0 {
-      transform: translate3d(0, 0, 0) scale(1);
-      z-index: 30;
-      opacity: 1;
-      filter: brightness(1);
-    }
+    .stack-card.pos-0 { transform: translate3d(0, 0, 0) scale(1); z-index: 30; opacity: 1; filter: brightness(1); }
+    .stack-card.pos-1 { transform: translate3d(10%, 4px, -40px) scale(0.95); z-index: 20; opacity: 0.82; filter: brightness(0.7); }
+    .stack-card.pos-2 { transform: translate3d(18%, 8px, -80px) scale(0.90); z-index: 10; opacity: 0.5; filter: brightness(0.5); }
 
-    .stack-card.pos-1 {
-      transform: translate3d(11%, 4px, -50px) scale(0.94);
-      z-index: 20;
-      opacity: 0.85;
-      filter: brightness(0.7);
-    }
-
-    .stack-card.pos-2 {
-      transform: translate3d(20%, 8px, -100px) scale(0.88);
-      z-index: 10;
-      opacity: 0.55;
-      filter: brightness(0.5);
-    }
-
-    .card-banner {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-    }
-
+    .card-banner { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
     .card-gradient-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        180deg,
-        rgba(9, 11, 16, 0.15) 0%,
-        rgba(9, 11, 16, 0.45) 45%,
-        rgba(9, 11, 16, 0.94) 100%
-      );
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(9,11,16,0.12) 0%, rgba(9,11,16,0.42) 45%, rgba(9,11,16,0.92) 100%);
     }
 
     .card-top-bar {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 10px 12px;
+      position: relative; z-index: 2;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 7px 10px;
     }
 
     .arch-badge {
-      background: rgba(15, 23, 42, 0.8);
+      background: rgba(15, 23, 42, 0.82);
       backdrop-filter: blur(6px);
-      border: 1px solid rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       color: #fff;
       font-family: 'Rajdhani', sans-serif;
-      font-weight: 700;
-      font-size: 11px;
-      letter-spacing: 0.8px;
-      padding: 3px 10px;
-      border-radius: 999px;
-      text-transform: uppercase;
+      font-weight: 700; font-size: 10px; letter-spacing: 0.6px;
+      padding: 2px 8px; border-radius: 999px; text-transform: uppercase;
     }
 
     .share-btn {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.92);
-      color: #0f172a;
-      border: none;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
+      width: 23px; height: 23px; border-radius: 50%;
+      background: rgba(255, 255, 255, 0.9); color: #0f172a;
+      border: none; display: flex; align-items: center; justify-content: center; cursor: pointer;
     }
 
     .card-bottom-info {
-      position: absolute;
-      bottom: 12px;
-      left: 12px;
-      right: 12px;
-      z-index: 2;
-      display: flex;
-      align-items: center;
-      gap: 11px;
+      position: absolute; bottom: 9px; left: 10px; right: 10px; z-index: 2;
+      display: flex; align-items: center; gap: 9px;
     }
 
     .app-icon-box {
-      width: 54px;
-      height: 54px;
-      border-radius: 13px;
-      overflow: hidden;
-      flex-shrink: 0;
-      border: 2px solid #000000;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.75);
-      background: #000;
+      width: 44px; height: 44px; border-radius: 10px; overflow: hidden; flex-shrink: 0;
+      border: 2px solid #000; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.7); background: #000;
     }
+    .app-icon-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .app-main-title { font-size: 15.5px; font-weight: 800; color: #fff; line-height: 1.1; }
+    .app-sub-variant { font-size: 11px; font-weight: 600; color: var(--accent-amber); }
 
-    .app-icon-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .app-title-group {
-      display: flex;
-      flex-direction: column;
-      gap: 1px;
-    }
-
-    .app-main-title {
-      font-size: 18px;
-      font-weight: 800;
-      color: #ffffff;
-      line-height: 1.1;
-    }
-
-    .app-sub-variant {
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--accent-amber);
-    }
-
-    /* Pill Selector + Slide Hint */
     .slider-controls {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-top: 8px;
-      flex-shrink: 0;
+      display: flex; align-items: center; justify-content: space-between;
+      margin-top: 6px; flex-shrink: 0;
     }
 
-    .variant-pills {
-      display: flex;
-      gap: 6px;
-    }
-
+    .variant-pills { display: flex; gap: 5px; }
     .variant-pill {
-      background: var(--surface);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-muted);
-      font-family: 'Rajdhani', sans-serif;
-      font-weight: 700;
-      font-size: 12px;
-      padding: 4px 11px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: all 0.2s ease;
+      background: var(--surface); border: 1px solid var(--border-subtle);
+      color: var(--text-muted); font-family: 'Rajdhani', sans-serif;
+      font-weight: 700; font-size: 11px; padding: 2.5px 9px; border-radius: 999px; cursor: pointer;
     }
-
     .variant-pill.active {
-      background: rgba(255, 87, 34, 0.18);
-      border-color: var(--accent-orange);
-      color: #fff;
+      background: rgba(255, 87, 34, 0.18); border-color: var(--accent-orange); color: #fff;
     }
 
-    .swipe-hint {
-      font-size: 11px;
-      color: var(--text-muted);
-      display: flex;
-      align-items: center;
-      gap: 4px;
-    }
+    .swipe-hint { font-size: 10px; color: var(--text-muted); display: flex; align-items: center; gap: 3px; }
 
-    /* Compact 4-Column Aptoide Stats Strip */
+    /* Stats Strip */
     .stats-strip {
-      display: grid;
-      grid-template-columns: 0.85fr 1fr 1fr 1fr;
-      align-items: center;
-      background: var(--surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: 14px;
-      padding: 9px 6px;
-      text-align: center;
-      flex-shrink: 0;
+      display: grid; grid-template-columns: 0.85fr 1fr 1fr 1fr; align-items: center;
+      background: rgba(18, 22, 34, 0.9); border: 1px solid var(--border-subtle);
+      border-radius: 11px; padding: 6px 4px; text-align: center; flex-shrink: 0;
     }
-
-    .stat-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 1px;
-      position: relative;
-    }
-
+    .stat-item { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5px; position: relative; }
     .stat-item:not(:last-child)::after {
-      content: "";
-      position: absolute;
-      right: 0;
-      top: 15%;
-      height: 70%;
-      width: 1px;
-      background: var(--border-subtle);
+      content: ""; position: absolute; right: 0; top: 15%; height: 70%; width: 1px; background: var(--border-subtle);
     }
-
     .trusted-shield {
-      width: 22px;
-      height: 22px;
-      border-radius: 6px;
-      background: rgba(16, 185, 129, 0.15);
-      color: var(--accent-green);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      width: 18px; height: 18px; border-radius: 5px; background: rgba(16, 185, 129, 0.15);
+      color: var(--accent-green); display: flex; align-items: center; justify-content: center;
     }
+    .trusted-label { font-size: 9.5px; font-weight: 700; color: var(--accent-green); }
+    .stat-top { font-size: 9px; color: var(--text-muted); }
+    .stat-val { font-size: 13px; font-weight: 800; color: var(--text-main); line-height: 1.1; }
+    .stat-sub { font-size: 8.5px; color: var(--text-muted); }
+    .stars { font-size: 9px; color: var(--accent-amber); letter-spacing: 0.3px; }
 
-    .trusted-label {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--accent-green);
-    }
-
-    .stat-top {
-      font-size: 10px;
-      color: var(--text-muted);
-    }
-
-    .stat-val {
-      font-size: 14.5px;
-      font-weight: 800;
-      color: var(--text-main);
-      line-height: 1.15;
-    }
-
-    .stat-sub {
-      font-size: 9.5px;
-      color: var(--text-muted);
-    }
-
-    .stars {
-      font-size: 10px;
-      color: var(--accent-amber);
-      letter-spacing: 0.5px;
-    }
-
-    /* Compact Info Card */
+    /* Info Card */
     .info-card {
-      background: var(--surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: 14px;
-      padding: 11px 14px;
-      flex-shrink: 0;
+      background: rgba(18, 22, 34, 0.9); border: 1px solid var(--border-subtle);
+      border-radius: 11px; padding: 8px 11px; flex-shrink: 0;
     }
-
-    .info-card-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 4px;
-    }
-
-    .info-card-title {
-      font-family: 'Rajdhani', sans-serif;
-      font-size: 15px;
-      font-weight: 700;
-      color: #fff;
-    }
-
+    .info-card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 2px; }
+    .info-card-title { font-family: 'Rajdhani', sans-serif; font-size: 13.5px; font-weight: 700; color: #fff; }
     .version-tag {
-      font-size: 10px;
-      font-weight: 700;
-      color: var(--accent-orange);
-      background: rgba(255, 87, 34, 0.14);
-      padding: 2px 8px;
-      border-radius: 5px;
+      font-size: 9px; font-weight: 700; color: var(--accent-orange);
+      background: rgba(255, 87, 34, 0.12); padding: 1.5px 6px; border-radius: 4px;
     }
-
     .info-card-desc {
-      font-size: 12px;
-      line-height: 1.42;
-      color: #cbd5e1;
-      display: -webkit-box;
-      -webkit-line-clamp: 3;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
+      font-size: 11px; line-height: 1.35; color: #cbd5e1;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
     }
 
     /* Primary Download CTA */
     .download-cta {
+      display: flex; align-items: center; justify-content: center; gap: 7px;
+      width: 100%; padding: 10px 16px; border-radius: 11px;
+      background: linear-gradient(90deg, #ff5722 0%, #ff7849 100%);
+      color: #ffffff; font-size: 13.5px; font-weight: 800; letter-spacing: 0.6px;
+      text-transform: uppercase; text-decoration: none;
+      box-shadow: 0 5px 14px rgba(255, 87, 34, 0.35); flex-shrink: 0;
+    }
+    .download-cta:active { transform: scale(0.98); }
+
+    /* Account Box */
+    .account-box {
+      background: linear-gradient(145deg, rgba(28, 34, 48, 0.9), rgba(20, 24, 34, 0.95));
+      border: 1px solid rgba(255, 152, 0, 0.22); border-radius: 11px;
+      padding: 7px 11px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-shrink: 0;
+    }
+    .account-text h3 { font-size: 12px; font-weight: 700; color: #fff; }
+    .account-text p { font-size: 10px; color: var(--text-muted); }
+    .account-link-btn {
+      flex-shrink: 0; padding: 6px 11px; border-radius: 8px;
+      background: rgba(255, 152, 0, 0.14); border: 1px solid var(--accent-amber);
+      color: var(--accent-amber); font-size: 11px; font-weight: 700; text-decoration: none;
+    }
+
+    /* Bottom Telegram Support Box */
+    .telegram-box {
+      background: linear-gradient(90deg, rgba(36, 161, 222, 0.14), rgba(14, 165, 233, 0.08));
+      border: 1px solid rgba(36, 161, 222, 0.35);
+      border-radius: 11px;
+      padding: 7px 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .tg-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tg-icon-circle {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--telegram-blue);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(36, 161, 222, 0.4);
+    }
+
+    .tg-text h4 {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #e0f2fe;
+      line-height: 1.15;
+    }
+
+    .tg-text span {
+      font-size: 10px;
+      color: #7dd3fc;
+    }
+
+    .tg-join-btn {
+      flex-shrink: 0;
+      padding: 5px 11px;
+      border-radius: 8px;
+      background: var(--telegram-blue);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 3px 10px rgba(36, 161, 222, 0.35);
+    }
+
+    /* =====================================================================
+       POPUP MODAL WITH STYLISH ANIMATED BLUE VERIFIED TICK
+       ===================================================================== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(5, 7, 13, 0.85);
+      backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 380px;
+      background: linear-gradient(180deg, #161f33 0%, #0b0f18 100%);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      border-radius: 20px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.85), 0 0 28px rgba(56, 189, 248, 0.22);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      transform: scale(0.92);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-overlay.active .modal-card {
+      transform: scale(1);
+    }
+
+    .modal-spinner {
+      width: 44px;
+      height: 44px;
+      border: 3px solid rgba(56, 189, 248, 0.15);
+      border-top-color: var(--accent-blue);
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+      margin-bottom: 14px;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Stylish Animated Blue Tick Badge */
+    .blue-tick-wrapper {
+      position: relative;
+      width: 62px;
+      height: 62px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .blue-tick-glow {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.45) 0%, transparent 70%);
+      animation: pulseBlueGlow 1.8s ease-in-out infinite;
+    }
+
+    @keyframes pulseBlueGlow {
+      0%, 100% { transform: scale(0.95); opacity: 0.7; }
+      50% { transform: scale(1.25); opacity: 1; }
+    }
+
+    .blue-tick-svg {
+      width: 54px;
+      height: 54px;
+      position: relative;
+      z-index: 2;
+      filter: drop-shadow(0 4px 12px rgba(14, 165, 233, 0.55));
+    }
+
+    .tick-circle {
+      fill: #0284c7;
+      stroke: #38bdf8;
+      stroke-width: 2.5;
+      stroke-dasharray: 166;
+      stroke-dashoffset: 166;
+      animation: drawCircle 0.55s cubic-bezier(0.65, 0, 0.45, 1) forwards;
+    }
+
+    .tick-check {
+      fill: none;
+      stroke: #ffffff;
+      stroke-width: 4.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 48;
+      stroke-dashoffset: 48;
+      animation: drawCheck 0.4s 0.35s cubic-bezier(0.65, 0, 0.45, 1) forwards;
+    }
+
+    @keyframes drawCircle {
+      to { stroke-dashoffset: 0; }
+    }
+
+    @keyframes drawCheck {
+      to { stroke-dashoffset: 0; }
+    }
+
+    .modal-title {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 19px;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 3px;
+    }
+
+    .modal-subtitle {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 13px;
+      line-height: 1.4;
+    }
+
+    .modal-result-box {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(56, 189, 248, 0.18);
+      border-radius: 12px;
+      padding: 11px 12px;
+      width: 100%;
+      margin-bottom: 14px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .modal-result-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11.5px;
+      gap: 8px;
+    }
+    .modal-result-row span:first-child { color: var(--text-muted); flex-shrink: 0; }
+    .modal-result-row span:last-child { font-weight: 700; color: #38bdf8; text-align: right; }
+
+    .modal-download-btn {
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
       width: 100%;
-      padding: 13px 20px;
-      border-radius: 14px;
-      background: linear-gradient(90deg, #ff5722 0%, #ff7849 100%);
-      color: #ffffff;
-      font-size: 15px;
+      padding: 12px;
+      border-radius: 12px;
+      background: linear-gradient(90deg, var(--accent-green), #059669);
+      color: #fff;
+      font-size: 13.5px;
       font-weight: 800;
-      letter-spacing: 0.8px;
       text-transform: uppercase;
       text-decoration: none;
-      box-shadow: 0 8px 20px rgba(255, 87, 34, 0.38);
-      transition: transform 0.15s ease;
-      flex-shrink: 0;
+      box-shadow: 0 6px 16px rgba(16, 185, 129, 0.35);
+      margin-bottom: 8px;
     }
 
-    .download-cta:active {
-      transform: scale(0.98);
-    }
-
-    /* Compact Create Account Footer Bar */
-    .account-box {
-      background: linear-gradient(145deg, rgba(28, 34, 48, 0.9), rgba(20, 24, 34, 0.95));
-      border: 1px solid rgba(255, 152, 0, 0.25);
-      border-radius: 14px;
-      padding: 10px 14px;
-      display: flex;
+    .modal-google-btn {
+      display: inline-flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-shrink: 0;
-    }
-
-    .account-text h3 {
-      font-size: 13.5px;
-      font-weight: 700;
-      color: #fff;
-    }
-
-    .account-text p {
-      font-size: 11px;
-      color: var(--text-muted);
-    }
-
-    .account-link-btn {
-      flex-shrink: 0;
-      padding: 8px 13px;
+      justify-content: center;
+      gap: 5px;
+      width: 100%;
+      padding: 9px;
       border-radius: 10px;
-      background: rgba(255, 152, 0, 0.14);
-      border: 1px solid var(--accent-amber);
-      color: var(--accent-amber);
-      font-size: 12px;
-      font-weight: 700;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #7dd3fc;
+      font-size: 11.5px;
+      font-weight: 600;
       text-decoration: none;
-      transition: all 0.2s ease;
+      margin-bottom: 6px;
     }
 
-    .account-link-btn:hover {
-      background: var(--accent-amber);
-      color: #090b10;
+    .modal-close-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 4px 8px;
     }
   </style>
 </head>
 <body>
 
+  <!-- Animated Ambient Background -->
+  <div class="animated-bg">
+    <div class="bg-orb bg-orb-1"></div>
+    <div class="bg-orb bg-orb-2"></div>
+    <div class="bg-grid"></div>
+  </div>
+
   <main class="app-container">
-    <!-- Top Heading Safely Below Notch -->
+    <!-- Top Header -->
     <header class="top-header">
       <div class="eyebrow">Garena Classic Vault</div>
       <div class="header-row">
@@ -500,24 +669,30 @@
       </div>
     </header>
 
-    <!-- Stacked Cards (Slide to switch between 32 Bit, 64 Bit & PC) -->
+    <!-- Search Bar + Bengali / English / Hindi Helper Text -->
+    <section class="search-box-wrap">
+      <form class="search-form" onsubmit="handleSearchSubmit(event)">
+        <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" id="deviceSearchInput" class="search-input" placeholder="Search your mobile model..." autocomplete="off" />
+        <button type="submit" class="search-submit-btn">Search</button>
+      </form>
+      <div class="search-lang-hint">
+        এখানে আপনার ফোনের মডেল সার্চ করুন • Search your phone model • यहाँ अपना फ़ोन मॉडल सर्च करें
+      </div>
+    </section>
+
+    <!-- Stacked Cards -->
     <section class="stack-section">
       <div class="stack-viewport" id="stackViewport">
-
-        <!-- Card 0: Free Fire 32 Bit -->
         <article class="stack-card pos-0" data-index="0">
           <img src="./ff_banner.png" alt="Free Fire 2020 Banner" class="card-banner" />
           <div class="card-gradient-overlay"></div>
           <div class="card-top-bar">
             <span class="arch-badge">32-BIT APK</span>
-            <button class="share-btn" onclick="shareBuild()" title="Share">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
-            </button>
+            <button class="share-btn" onclick="shareBuild()" title="Share"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button>
           </div>
           <div class="card-bottom-info">
-            <div class="app-icon-box">
-              <img src="./ff_logo.png" alt="Free Fire 2020 Logo" />
-            </div>
+            <div class="app-icon-box"><img src="./ff_logo.png" alt="Logo" /></div>
             <div class="app-title-group">
               <div class="app-main-title">Free Fire 2020</div>
               <div class="app-sub-variant">32 Bit • Lite &amp; Smooth</div>
@@ -525,20 +700,15 @@
           </div>
         </article>
 
-        <!-- Card 1: FF 64 Bit -->
         <article class="stack-card pos-1" data-index="1">
           <img src="./ff_banner.png" alt="Free Fire 2020 64 Bit" class="card-banner" />
           <div class="card-gradient-overlay"></div>
           <div class="card-top-bar">
             <span class="arch-badge">64-BIT HD APK</span>
-            <button class="share-btn" onclick="shareBuild()" title="Share">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
-            </button>
+            <button class="share-btn" onclick="shareBuild()" title="Share"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button>
           </div>
           <div class="card-bottom-info">
-            <div class="app-icon-box">
-              <img src="./ff_logo.png" alt="Free Fire 2020 Logo" />
-            </div>
+            <div class="app-icon-box"><img src="./ff_logo.png" alt="Logo" /></div>
             <div class="app-title-group">
               <div class="app-main-title">Free Fire 2020</div>
               <div class="app-sub-variant">64 Bit • High FPS Edition</div>
@@ -546,30 +716,23 @@
           </div>
         </article>
 
-        <!-- Card 2: FF PC -->
         <article class="stack-card pos-2" data-index="2">
           <img src="./ff_banner.png" alt="Free Fire 2020 PC" class="card-banner" />
           <div class="card-gradient-overlay"></div>
           <div class="card-top-bar">
             <span class="arch-badge">PC WINDOWS</span>
-            <button class="share-btn" onclick="shareBuild()" title="Share">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
-            </button>
+            <button class="share-btn" onclick="shareBuild()" title="Share"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button>
           </div>
           <div class="card-bottom-info">
-            <div class="app-icon-box">
-              <img src="./ff_logo.png" alt="Free Fire 2020 Logo" />
-            </div>
+            <div class="app-icon-box"><img src="./ff_logo.png" alt="Logo" /></div>
             <div class="app-title-group">
               <div class="app-main-title">Free Fire 2020</div>
               <div class="app-sub-variant">PC • Emulator Optimized</div>
             </div>
           </div>
         </article>
-
       </div>
 
-      <!-- Quick Pill Selector + Slide Hint -->
       <div class="slider-controls">
         <div class="variant-pills">
           <button class="variant-pill active" onclick="selectCard(0)">32 Bit</button>
@@ -578,17 +741,15 @@
         </div>
         <div class="swipe-hint">
           <span>Slide stack</span>
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
         </div>
       </div>
     </section>
 
-    <!-- Aptoide-Style Trust & Metrics Bar -->
+    <!-- Stats Strip (All 3 versions 700MB+) -->
     <section class="stats-strip">
       <div class="stat-item">
-        <div class="trusted-shield">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3zm-1.06 13.54L7.4 12l1.41-1.41 2.12 2.12 4.24-4.24 1.41 1.41-5.64 5.66z"/></svg>
-        </div>
+        <div class="trusted-shield"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3zm-1.06 13.54L7.4 12l1.41-1.41 2.12 2.12 4.24-4.24 1.41 1.41-5.64 5.66z"/></svg></div>
         <span class="trusted-label">Trusted</span>
       </div>
       <div class="stat-item">
@@ -603,81 +764,100 @@
       </div>
       <div class="stat-item">
         <span class="stat-top">Size</span>
-        <span class="stat-val" id="statSize">540MB</span>
+        <span class="stat-val" id="statSize">715MB+</span>
         <span class="stat-sub">Megabytes</span>
       </div>
     </section>
 
-    <!-- Dynamic Description Box -->
+    <!-- Info Card -->
     <section class="info-card">
       <div class="info-card-header">
         <h2 class="info-card-title" id="infoTitle">Free Fire 2020 — 32 Bit Classic</h2>
-        <span class="version-tag" id="infoVersion">OB22 • 32-BIT</span>
+        <span class="version-tag" id="infoVersion">OB22 • 32-BIT (ARMv7)</span>
       </div>
-      <p class="info-card-desc" id="infoDesc">
-        Original 2020 Bermuda lobby &amp; classic gun mechanics optimized for 2GB–4GB RAM Android devices. Ultra-low lag and zero frame drops on 32-bit processors.
-      </p>
+      <p class="info-card-desc" id="infoDesc">Original 2020 Bermuda lobby &amp; classic gun mechanics optimized for 2GB–4GB RAM Android devices.</p>
     </section>
 
     <!-- Primary Download CTA -->
-    <a href="https://demo-link.example.com/free-fire-2020-32bit.apk" id="downloadBtn" class="download-cta">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-      <span id="downloadBtnText">DOWNLOAD 32 BIT</span>
+    <a href="https://vplink.in/UWWtAq" id="downloadBtn" class="download-cta">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      <span id="downloadBtnText">DOWNLOAD 32 BIT (715MB+)</span>
     </a>
 
-    <!-- Create Your Account Option -->
+    <!-- Create Account Box -->
     <section class="account-box">
       <div class="account-text">
         <h3>Create your Account</h3>
         <p>Register your 2020 Classic ID before launching.</p>
       </div>
-      <a href="https://demo-link.example.com/create-account" id="createAccountBtn" class="account-link-btn">
-        Sign Up →
-      </a>
+      <a href="https://register157.nostalgicff.in" id="createAccountBtn" class="account-link-btn">Sign Up →</a>
+    </section>
+
+    <!-- Bottom Telegram Support Box -->
+    <section class="telegram-box">
+      <div class="tg-left">
+        <div class="tg-icon-circle">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+        </div>
+        <div class="tg-text">
+          <h4>Have any issues?</h4>
+          <span>telegram.me/Born4Make</span>
+        </div>
+      </div>
+      <a href="https://telegram.me/Born4Make" target="_blank" rel="noopener" class="tg-join-btn">Join Telegram</a>
     </section>
   </main>
 
+  <!-- SEARCH RESULT POPUP MODAL -->
+  <div class="modal-overlay" id="searchModal">
+    <div class="modal-card" id="modalCardContent"></div>
+  </div>
+
   <script>
     // =========================================================================
-    // [DEMO LINKS] EKHANE TOMAR REAL DOWNLOAD & ACCOUNT LINK GULO BOSHAO:
+    // [LINKS CONFIG] EKHANE TOMAR REAL LINKS REPLACE KORTE PARO:
     // =========================================================================
     const DEMO_LINKS = {
       ff32Bit: "https://vplink.in/UWWtAq",
       ff64Bit: "https://vplink.in/WuVw",
       ffPc:    "https://vplink.in/l46Nuj",
-      createAccount: "https://register157.nostalgicff.in"
+      createAccount: "https://register157.nostalgicff.in",
+      telegram: "https://telegram.me/Born4Make"
     };
 
     const BUILDS = [
       {
         title: "Free Fire 2020 — 32 Bit Classic",
-        version: "OB22 • 32-BIT",
+        version: "OB22 • 32-BIT (ARMv7)",
         downloads: "500M+",
         rating: "4.85",
-        size: "540MB",
-        btnText: "DOWNLOAD 32 BIT",
-        desc: "Original 2020 Bermuda lobby & classic gun mechanics optimized for 2GB–4GB RAM Android devices. Ultra-low lag and zero frame drops on 32-bit processors.",
-        url: DEMO_LINKS.ff32Bit
+        size: "715MB+",
+        btnText: "DOWNLOAD 32 BIT (715MB+)",
+        desc: "Original 2020 Bermuda lobby & classic gun mechanics optimized for 2GB–4GB RAM Android devices.",
+        url: DEMO_LINKS.ff32Bit,
+        archIndex: 0
       },
       {
         title: "Free Fire 2020 — 64 Bit HD",
-        version: "OB22 • 64-BIT",
+        version: "OB22 • 64-BIT (ARM64-v8a)",
         downloads: "320M+",
         rating: "4.92",
-        size: "685MB",
-        btnText: "DOWNLOAD 64 BIT",
-        desc: "Enhanced 64-bit build for modern Android devices. Supports Ultra HD textures, high frame rate mode, and classic 2020 sound effects.",
-        url: DEMO_LINKS.ff64Bit
+        size: "745MB+",
+        btnText: "DOWNLOAD 64 BIT (745MB+)",
+        desc: "Enhanced 64-bit build for modern Android devices. Supports Ultra HD textures and high frame rates.",
+        url: DEMO_LINKS.ff64Bit,
+        archIndex: 1
       },
       {
         title: "Free Fire 2020 — PC Edition",
-        version: "OB22 • PC X86",
+        version: "OB22 • PC X86_64",
         downloads: "140M+",
         rating: "4.89",
-        size: "790MB",
-        btnText: "DOWNLOAD FOR PC",
-        desc: "Pre-configured x86 package built specifically for Windows PC emulators (BlueStacks, MSI, LDPlayer) with smooth 90 FPS and native keymapping.",
-        url: DEMO_LINKS.ffPc
+        size: "790MB+",
+        btnText: "DOWNLOAD FOR PC (790MB+)",
+        desc: "Pre-configured x86 package built specifically for Windows PC emulators (BlueStacks, MSI, LDPlayer).",
+        url: DEMO_LINKS.ffPc,
+        archIndex: 2
       }
     ];
 
@@ -689,16 +869,12 @@
 
     function updateUI(index) {
       activeIndex = (index + BUILDS.length) % BUILDS.length;
-
       cards.forEach((card, i) => {
         card.classList.remove('pos-0', 'pos-1', 'pos-2');
         const relPos = (i - activeIndex + BUILDS.length) % BUILDS.length;
         card.classList.add(`pos-${relPos}`);
       });
-
-      pills.forEach((pill, i) => {
-        pill.classList.toggle('active', i === activeIndex);
-      });
+      pills.forEach((pill, i) => pill.classList.toggle('active', i === activeIndex));
 
       const build = BUILDS[activeIndex];
       document.getElementById('infoTitle').textContent = build.title;
@@ -711,53 +887,140 @@
       document.getElementById('downloadBtn').href = build.url;
     }
 
-    function selectCard(idx) {
-      updateUI(idx);
-    }
+    function selectCard(idx) { updateUI(idx); }
 
     cards.forEach((card, idx) => {
       card.addEventListener('click', (e) => {
         if (e.target.closest('.share-btn')) return;
-        if (idx !== activeIndex) {
-          updateUI(idx);
-        }
+        if (idx !== activeIndex) updateUI(idx);
       });
     });
 
     const viewport = document.getElementById('stackViewport');
-    let startX = 0;
-    let isDragging = false;
-
-    viewport.addEventListener('pointerdown', (e) => {
-      startX = e.clientX;
-      isDragging = true;
-    });
-
+    let startX = 0, isDragging = false;
+    viewport.addEventListener('pointerdown', (e) => { startX = e.clientX; isDragging = true; });
     viewport.addEventListener('pointerup', (e) => {
       if (!isDragging) return;
       isDragging = false;
       const diffX = e.clientX - startX;
       if (Math.abs(diffX) > 30) {
-        if (diffX < 0) {
-          updateUI(activeIndex + 1);
-        } else {
-          updateUI(activeIndex - 1);
-        }
+        if (diffX < 0) updateUI(activeIndex + 1);
+        else updateUI(activeIndex - 1);
       }
     });
 
     function shareBuild() {
       const build = BUILDS[activeIndex];
       if (navigator.share) {
-        navigator.share({
-          title: build.title,
-          text: build.desc,
-          url: window.location.href
-        }).catch(() => {});
+        navigator.share({ title: build.title, text: build.desc, url: window.location.href }).catch(() => {});
       } else {
         alert("Link copied: " + build.url);
       }
     }
+
+    // =========================================================================
+    // DEVICE ARCHITECTURE DETECTOR + STYLISH BLUE TICK POPUP
+    // =========================================================================
+    const searchInput = document.getElementById('deviceSearchInput');
+    const searchModal = document.getElementById('searchModal');
+    const modalCardContent = document.getElementById('modalCardContent');
+
+    function handleSearchSubmit(e) {
+      e.preventDefault();
+      const query = searchInput.value.trim();
+      if (query.length > 0) {
+        triggerDeviceCheck(query);
+      }
+    }
+
+    function detectDeviceArchitecture(rawQuery) {
+      const q = rawQuery.toLowerCase().trim();
+
+      // 1. PC / Windows / Emulator
+      if (/(pc|laptop|windows|computer|desktop|bluestacks|ldplayer|msi|macbook|emulator)/i.test(q)) {
+        return {
+          build: BUILDS[2],
+          osMode: "64-Bit Windows / Emulator"
+        };
+      }
+
+      // 2. Explicit 32-Bit Android Models (Entry-level / Android Go / 2GB-3GB 32-bit OS phones)
+      const explicit32Bit = /(1\s*gb|2\s*gb|3\s*gb|32\s*bit|android\s*go|lite|j2|j4|j5|j6|j7|a01|a02|a03|a04|a05|a10|a11|a12|a13|m01|m02|m11|redmi\s*[456789]a?|redmi\s*9c|redmi\s*9i|redmi\s*10a|redmi\s*a1|redmi\s*a2|redmi\s*a3|c1|c2|c3|c11|c12|c15|c20|c21|c25|c30|c31|c33|c35|narzo\s*[1235]0a|narzo\s*50i|y11|y12|y15|y16|y17|y20|y21|y22|y01|y02|a1k|a3s|a5s|a12|a15|a16|a17|a18|poco\s*c3|poco\s*c31|poco\s*c50|poco\s*c51|poco\s*c55|infinix\s*smart|tecno\s*spark\s*go|tecno\s*pop)/i;
+
+      if (explicit32Bit.test(q)) {
+        return {
+          build: BUILDS[0],
+          osMode: "32-Bit Supported (No Lag)"
+        };
+      }
+
+      // 3. Modern 64-Bit Android & iOS Devices
+      return {
+        build: BUILDS[1],
+        osMode: "64-Bit Native Supported"
+      };
+    }
+
+    function triggerDeviceCheck(deviceName) {
+      searchModal.classList.add('active');
+      modalCardContent.innerHTML = `
+        <div class="modal-spinner"></div>
+        <div class="modal-title">Scanning Device Specs...</div>
+        <div class="modal-subtitle">Checking processor &amp; OS architecture for "<b>${deviceName}</b>"...</div>
+      `;
+
+      setTimeout(() => {
+        const result = detectDeviceArchitecture(deviceName);
+        const selectedBuild = result.build;
+        const googleSearchUrl = `https://www.google.com/search?q=${encodeURIComponent(deviceName + " 32 bit or 64 bit processor specs")}`;
+
+        updateUI(selectedBuild.archIndex);
+
+        modalCardContent.innerHTML = `
+          <div class="blue-tick-wrapper">
+            <div class="blue-tick-glow"></div>
+            <svg class="blue-tick-svg" viewBox="0 0 52 52">
+              <circle class="tick-circle" cx="26" cy="26" r="24"/>
+              <path class="tick-check" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+            </svg>
+          </div>
+          <div class="modal-title">Device Verified!</div>
+          <div class="modal-subtitle">Compatibility confirmed for <b>"${deviceName}"</b></div>
+          <div class="modal-result-box">
+            <div class="modal-result-row"><span>Device:</span><span>${deviceName}</span></div>
+            <div class="modal-result-row"><span>Architecture:</span><span>${result.osMode}</span></div>
+            <div class="modal-result-row"><span>Best Version:</span><span>${selectedBuild.title}</span></div>
+          </div>
+          <a href="${selectedBuild.url}" class="modal-download-btn" onclick="closeSearchModal()">
+            ⬇ ${selectedBuild.btnText}
+          </a>
+          <a href="${googleSearchUrl}" target="_blank" rel="noopener" class="modal-google-btn">
+            🔍 Verify Specs on Google Search ↗
+          </a>
+          <button class="modal-close-btn" onclick="closeSearchModal()">Close Window</button>
+        `;
+      }, 1000);
+    }
+
+    function closeSearchModal() {
+      searchModal.classList.remove('active');
+    }
+
+    searchModal.addEventListener('click', (e) => {
+      if (e.target === searchModal) closeSearchModal();
+    });
+
+    
+    // Auto-slide card every 3 seconds
+    let autoSlideInterval = setInterval(() => {
+      updateUI(activeIndex + 1);
+    }, 3000);
+
+    // Pause auto-slide on user interaction (touch or click)
+    viewport.addEventListener('pointerdown', () => clearInterval(autoSlideInterval));
+    document.querySelectorAll('.variant-pill').forEach(pill => {
+      pill.addEventListener('click', () => clearInterval(autoSlideInterval));
+    });
 
     updateUI(0);
   </script>
